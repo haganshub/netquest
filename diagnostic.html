@@ -58,6 +58,72 @@
         break-inside: avoid;
       }
     }
+
+    button {
+      color: #77f3ca;
+      font: inherit;
+      font-weight: 600;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      padding: 4px;
+    }
+    dialog {
+      box-sizing: border-box;
+      width: min(94vw, 560px);
+      max-height: 88dvh;
+      overscroll-behavior: contain;
+      background: #111b28;
+      color: #d7e3ed;
+      border: 1px solid #425468;
+      border-top: 4px solid #77f3ca;
+      border-radius: 16px;
+      padding: clamp(16px, 4vw, 28px);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    dialog::backdrop {
+      background: #030811cc;
+      backdrop-filter: blur(5px);
+    }
+    html:has(dialog[open]) {
+      overflow: hidden;
+    }
+    dialog header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #77f3ca;
+      font: bold 14px monospace;
+    }
+    dialog h2 {
+      font-size: 20px;
+      margin: 16px 0;
+      line-height: 1.35;
+    }
+    dialog h3 {
+      margin: 15px 0 0;
+      font-size: 16px;
+    }
+    dialog p {
+      margin: 5px 0;
+    }
+    dialog a {
+      display: block;
+      padding: 6px 0;
+    }
+    #answer {
+      padding: 14px;
+      border-radius: 10px;
+      background: #090f19;
+    }
+    @media print {
+      button {
+        display: none;
+      }
+    }
   </style>
   <a href="./">NetQuest</a>
   ·
@@ -242,9 +308,20 @@
         <p>
           <strong>1.1</strong> Layer 2, data link. IP routing decisions belong
           at Layer 3. A multilayer switch can do both, so classify the action.
-          <a
-            href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/"
-            >Review</a
+          <button type="button" aria-haspopup="dialog">Review</button>
+          <template
+            ><p>
+              MAC addresses identify the next local destination. IP addresses
+              guide routing between networks.
+            </p>
+            <h3>Sources</h3>
+            <small>Opens in a new tab</small>
+            <a
+              href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/understanding-the-osi-model-n10-009/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Professor Messer lesson</a
+            ></template
           >
         </p>
       </li>
@@ -252,9 +329,20 @@
         <p>
           <strong>1.2</strong> A load balancer with health checks. A DNS record
           alone does not check each backend on each connection.
-          <a
-            href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/"
-            >Review</a
+          <button type="button" aria-haspopup="dialog">Review</button>
+          <template
+            ><p>
+              A health check should test the service a user needs. A working
+              network interface can still sit in front of a failed app.
+            </p>
+            <h3>Sources</h3>
+            <small>Opens in a new tab</small>
+            <a
+              href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/networking-devices-n10-009/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Professor Messer lesson</a
+            ></template
           >
         </p>
       </li>
@@ -262,9 +350,20 @@
         <p>
           <strong>1.3</strong> IaaS. The customer manages the guest operating
           system. A managed application runtime would point toward PaaS.
-          <a
-            href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/"
-            >Review</a
+          <button type="button" aria-haspopup="dialog">Review</button>
+          <template
+            ><p>
+              Look at who patches the guest OS to distinguish IaaS from a
+              managed runtime.
+            </p>
+            <h3>Sources</h3>
+            <small>Opens in a new tab</small>
+            <a
+              href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/cloud-models-n10-009/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Professor Messer lesson</a
+            ></template
           >
         </p>
       </li>
@@ -272,9 +371,25 @@
         <p>
           <strong>1.4</strong> 53. Conventional DNS uses both UDP and TCP. Port
           443 would suggest HTTPS, including DNS over HTTPS.
-          <a
-            href="https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.csv"
-            >Review</a
+          <button type="button" aria-haspopup="dialog">Review</button>
+          <template
+            ><p>
+              Check both UDP and TCP rules when small queries work and larger
+              responses fail.
+            </p>
+            <h3>Sources</h3>
+            <small>Opens in a new tab</small>
+            <a
+              href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/common-ports-n10-009/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Professor Messer lesson</a
+            ><a
+              href="https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.csv"
+              target="_blank"
+              rel="noopener noreferrer"
+              >IANA port assignments</a
+            ></template
           >
         </p>
       </li>
@@ -284,9 +399,20 @@
           transmission avoids electromagnetic interference and supports this
           distance. A standard copper Ethernet channel for 1000BASE-T is limited
           to 100 m.
-          <a
-            href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/"
-            >Review</a
+          <button type="button" aria-haspopup="dialog">Review</button>
+          <template
+            ><p>
+              Match the fiber type and optics at both ends. Check the distance
+              rating before ordering.
+            </p>
+            <h3>Sources</h3>
+            <small>Opens in a new tab</small>
+            <a
+              href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/optical-fiber-n10-009/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Professor Messer lesson</a
+            ></template
           >
         </p>
       </li>
@@ -294,9 +420,19 @@
         <p>
           <strong>1.6</strong> 10. Each of five sites has four neighbors. Divide
           20 by two because each link has two endpoints.
-          <a
-            href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/"
-            >Review</a
+          <button type="button" aria-haspopup="dialog">Review</button>
+          <template
+            ><p>
+              Count each pair once. A sixth site would need five more links.
+            </p>
+            <h3>Sources</h3>
+            <small>Opens in a new tab</small>
+            <a
+              href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/network-topologies-n10-009/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Professor Messer lesson</a
+            ></template
           >
         </p>
       </li>
@@ -305,30 +441,98 @@
           <strong>1.7</strong> 172.20.14.128, .191 and .129–.190. Six host bits
           give 64 addresses per block. The block starting at 128 ends just
           before 192.
-          <a href="https://www.rfc-editor.org/rfc/rfc4632.txt">Review</a>
+          <button type="button" aria-haspopup="dialog">Review</button>
+          <template
+            ><p>
+              Find the next block boundary first. The broadcast is one address
+              below it.
+            </p>
+            <h3>Sources</h3>
+            <small>Opens in a new tab</small>
+            <a
+              href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/calculating-ipv4-subnets-and-hosts-n10-009/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Professor Messer lesson</a
+            ><a
+              href="https://www.rfc-editor.org/rfc/rfc4632.txt"
+              target="_blank"
+              rel="noopener noreferrer"
+              >RFC 4632</a
+            ></template
+          >
         </p>
       </li>
       <li>
         <p>
           <strong>1.8</strong> VNI, the VXLAN Network Identifier. Each isolated
           segment gets its own VNI even when local VLAN IDs match.
-          <a href="https://www.rfc-editor.org/rfc/rfc7348.txt">Review</a>
+          <button type="button" aria-haspopup="dialog">Review</button>
+          <template
+            ><p>
+              The VLAN tag has local meaning. The VNI identifies the overlay
+              segment across the fabric.
+            </p>
+            <h3>Sources</h3>
+            <small>Opens in a new tab</small>
+            <a
+              href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/virtual-extensible-lan-n10-009/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Professor Messer lesson</a
+            ><a
+              href="https://www.rfc-editor.org/rfc/rfc7348.txt"
+              target="_blank"
+              rel="noopener noreferrer"
+              >RFC 7348</a
+            ></template
+          >
         </p>
       </li>
       <li>
         <p>
           <strong>2.1</strong> B. The /16 is the longest matching prefix. A
           default route is used only when no more specific route matches.
-          <a href="https://www.rfc-editor.org/rfc/rfc4632.txt">Review</a>
+          <button type="button" aria-haspopup="dialog">Review</button>
+          <template
+            ><p>
+              Rule out prefixes that miss the destination before comparing
+              prefix lengths.
+            </p>
+            <h3>Sources</h3>
+            <small>Opens in a new tab</small>
+            <a
+              href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/routing-technologies-n10-009/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Professor Messer lesson</a
+            ><a
+              href="https://www.rfc-editor.org/rfc/rfc4632.txt"
+              target="_blank"
+              rel="noopener noreferrer"
+              >RFC 4632</a
+            ></template
+          >
         </p>
       </li>
       <li>
         <p>
           <strong>2.2</strong> Add VLAN 30 to the allowed set at both ends where
           missing. Replacing the list with 30 would break existing traffic.
-          <a
-            href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/"
-            >Review</a
+          <button type="button" aria-haspopup="dialog">Review</button>
+          <template
+            ><p>
+              Compare the allowed VLAN lists at both ends, then test the older
+              VLANs too.
+            </p>
+            <h3>Sources</h3>
+            <small>Opens in a new tab</small>
+            <a
+              href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/vlans-and-trunking-n10-009/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Professor Messer lesson</a
+            ></template
           >
         </p>
       </li>
@@ -336,9 +540,20 @@
         <p>
           <strong>2.3</strong> 1, 6 and 11. Consecutive numbers overlap.
           Validate the design with a survey and local regulatory limits.
-          <a
-            href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/"
-            >Review</a
+          <button type="button" aria-haspopup="dialog">Review</button>
+          <template
+            ><p>
+              Survey nearby access points before assigning channels. Adjacent
+              channel numbers can overlap.
+            </p>
+            <h3>Sources</h3>
+            <small>Opens in a new tab</small>
+            <a
+              href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/wireless-technologies-n10-009/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Professor Messer lesson</a
+            ></template
           >
         </p>
       </li>
@@ -346,9 +561,19 @@
         <p>
           <strong>2.4</strong> 15 W minimum. Nine reservations total 135 W. Free
           Ethernet ports do not guarantee enough power.
-          <a
-            href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/"
-            >Review</a
+          <button type="button" aria-haspopup="dialog">Review</button>
+          <template
+            ><p>
+              Check both the total power budget and each port’s maximum output.
+            </p>
+            <h3>Sources</h3>
+            <small>Opens in a new tab</small>
+            <a
+              href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/power-n10-009/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Professor Messer lesson</a
+            ></template
           >
         </p>
       </li>
@@ -357,9 +582,20 @@
           <strong>3.1</strong> A rollback or backout plan. It should identify
           the trigger, recovery steps and verification. A diagram alone cannot
           restore service.
-          <a
-            href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/"
-            >Review</a
+          <button type="button" aria-haspopup="dialog">Review</button>
+          <template
+            ><p>
+              A rollback plan needs a trigger, a known working configuration and
+              a way to test recovery.
+            </p>
+            <h3>Sources</h3>
+            <small>Opens in a new tab</small>
+            <a
+              href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/configuration-management-n10-009/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Professor Messer lesson</a
+            ></template
           >
         </p>
       </li>
@@ -368,7 +604,26 @@
           <strong>3.2</strong> SNMPv3 authPriv. Authentication alone does not
           encrypt the counters. Compare counter differences over the polling
           interval to estimate rates.
-          <a href="https://www.rfc-editor.org/rfc/rfc3414.txt">Review</a>
+          <button type="button" aria-haspopup="dialog">Review</button>
+          <template
+            ><p>
+              In authPriv, auth verifies the message and priv keeps the contents
+              private.
+            </p>
+            <h3>Sources</h3>
+            <small>Opens in a new tab</small>
+            <a
+              href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/snmp-n10-009/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Professor Messer lesson</a
+            ><a
+              href="https://www.rfc-editor.org/rfc/rfc3414.txt"
+              target="_blank"
+              rel="noopener noreferrer"
+              >RFC 3414</a
+            ></template
+          >
         </p>
       </li>
       <li>
@@ -376,9 +631,20 @@
           <strong>3.3</strong> RPO is 15 minutes of data loss. RTO is four hours
           to restore service. A backup schedule by itself does not prove
           recovery time.
-          <a
-            href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/"
-            >Review</a
+          <button type="button" aria-haspopup="dialog">Review</button>
+          <template
+            ><p>
+              Ask how much work can be lost for RPO and how long people can wait
+              for RTO.
+            </p>
+            <h3>Sources</h3>
+            <small>Opens in a new tab</small>
+            <a
+              href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/disaster-recovery-n10-009/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Professor Messer lesson</a
+            ></template
           >
         </p>
       </li>
@@ -386,23 +652,69 @@
         <p>
           <strong>3.4</strong> DHCPREQUEST from the client and DHCPACK from the
           server. The offer alone does not finalize the lease.
-          <a href="https://www.rfc-editor.org/rfc/rfc2131.txt">Review</a>
+          <button type="button" aria-haspopup="dialog">Review</button>
+          <template
+            ><p>
+              The server offers an address. The client requests it. The server
+              acknowledges the lease.
+            </p>
+            <h3>Sources</h3>
+            <small>Opens in a new tab</small>
+            <a
+              href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/dhcp-n10-009/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Professor Messer lesson</a
+            ><a
+              href="https://www.rfc-editor.org/rfc/rfc2131.txt"
+              target="_blank"
+              rel="noopener noreferrer"
+              >RFC 2131</a
+            ></template
+          >
         </p>
       </li>
       <li>
         <p>
           <strong>3.5</strong> SSH on TCP 22. Verify the host key to
           authenticate the server. HTTPS normally serves a web interface.
-          <a href="https://www.rfc-editor.org/rfc/rfc4251.txt">Review</a>
+          <button type="button" aria-haspopup="dialog">Review</button>
+          <template
+            ><p>Confirm the host key before trusting a new SSH connection.</p>
+            <h3>Sources</h3>
+            <small>Opens in a new tab</small>
+            <a
+              href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/remote-access-n10-009/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Professor Messer lesson</a
+            ><a
+              href="https://www.rfc-editor.org/rfc/rfc4251.txt"
+              target="_blank"
+              rel="noopener noreferrer"
+              >RFC 4251</a
+            ></template
+          >
         </p>
       </li>
       <li>
         <p>
           <strong>4.1</strong> No. Both are knowledge factors. Pair the password
           with a registered hardware security key for a possession factor.
-          <a
-            href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/"
-            >Review</a
+          <button type="button" aria-haspopup="dialog">Review</button>
+          <template
+            ><p>
+              A second secret still counts as knowledge. A physical security key
+              adds possession.
+            </p>
+            <h3>Sources</h3>
+            <small>Opens in a new tab</small>
+            <a
+              href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/authentication-n10-009/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Professor Messer lesson</a
+            ></template
           >
         </p>
       </li>
@@ -411,7 +723,26 @@
           <strong>4.2</strong> A rogue DHCP server or mistakenly enabled sharing
           service. Multiple offers alone can be legitimate. The unauthorized
           gateway and source port warrant investigation.
-          <a href="https://www.rfc-editor.org/rfc/rfc2131.txt">Review</a>
+          <button type="button" aria-haspopup="dialog">Review</button>
+          <template
+            ><p>
+              Compare the server identifier and gateway in each offer with the
+              approved configuration.
+            </p>
+            <h3>Sources</h3>
+            <small>Opens in a new tab</small>
+            <a
+              href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/rogue-services-n10-009/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Professor Messer lesson</a
+            ><a
+              href="https://www.rfc-editor.org/rfc/rfc2131.txt"
+              target="_blank"
+              rel="noopener noreferrer"
+              >RFC 2131</a
+            ></template
+          >
         </p>
       </li>
       <li>
@@ -419,9 +750,20 @@
           <strong>4.3</strong> No. Enforce guest-to-staff restrictions with a
           firewall or ACL and test allowed and denied paths. VLANs alone
           separate broadcasts.
-          <a
-            href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/"
-            >Review</a
+          <button type="button" aria-haspopup="dialog">Review</button>
+          <template
+            ><p>
+              Test both paths. Guests should reach public sites and fail to
+              reach staff devices.
+            </p>
+            <h3>Sources</h3>
+            <small>Opens in a new tab</small>
+            <a
+              href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/security-rules-n10-009/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Professor Messer lesson</a
+            ></template
           >
         </p>
       </li>
@@ -430,9 +772,19 @@
           <strong>5.1</strong> Verify full functionality, apply appropriate
           preventive measures and document findings, actions and outcomes. A
           single successful request is limited evidence.
-          <a
-            href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/"
-            >Review</a
+          <button type="button" aria-haspopup="dialog">Review</button>
+          <template
+            ><p>
+              Retest every affected path and record how you confirmed the fix.
+            </p>
+            <h3>Sources</h3>
+            <small>Opens in a new tab</small>
+            <a
+              href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/network-troubleshooting-methodology-n10-009/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Professor Messer lesson</a
+            ></template
           >
         </p>
       </li>
@@ -440,9 +792,20 @@
         <p>
           <strong>5.2</strong> A wire-map cable tester. A toner helps trace a
           cable but does not by itself validate the termination.
-          <a
-            href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/"
-            >Review</a
+          <button type="button" aria-haspopup="dialog">Review</button>
+          <template
+            ><p>
+              Use a toner to find a cable. Use a wire map to check how it is
+              terminated.
+            </p>
+            <h3>Sources</h3>
+            <small>Opens in a new tab</small>
+            <a
+              href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/hardware-tools-n10-009/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Professor Messer lesson</a
+            ></template
           >
         </p>
       </li>
@@ -451,26 +814,122 @@
           <strong>5.3</strong> IPv4 link-local configuration. Check that the
           client sends DISCOVER and receives OFFER. A link-local address alone
           does not prove a server outage.
-          <a href="https://www.rfc-editor.org/rfc/rfc3927.txt">Review</a>
+          <button type="button" aria-haspopup="dialog">Review</button>
+          <template
+            ><p>
+              Compare the failing client with a working neighbor before assuming
+              a network-wide outage.
+            </p>
+            <h3>Sources</h3>
+            <small>Opens in a new tab</small>
+            <a
+              href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/routing-and-ip-issues-n10-009/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Professor Messer lesson</a
+            ><a
+              href="https://www.rfc-editor.org/rfc/rfc3927.txt"
+              target="_blank"
+              rel="noopener noreferrer"
+              >RFC 3927</a
+            ></template
+          >
         </p>
       </li>
       <li>
         <p>
           <strong>5.4</strong> Jitter, or delay variation. Average latency can
           hide variation that exhausts a playback buffer. Also check packet
-          loss. <a href="https://www.rfc-editor.org/rfc/rfc4594.txt">Review</a>
+          loss. <button type="button" aria-haspopup="dialog">Review</button>
+          <template
+            ><p>
+              Two calls can have the same average delay and very different
+              playback quality.
+            </p>
+            <h3>Sources</h3>
+            <small>Opens in a new tab</small>
+            <a
+              href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/performance-issues-n10-009/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Professor Messer lesson</a
+            ><a
+              href="https://www.rfc-editor.org/rfc/rfc4594.txt"
+              target="_blank"
+              rel="noopener noreferrer"
+              >RFC 4594</a
+            ></template
+          >
         </p>
       </li>
       <li>
         <p>
           <strong>5.5</strong> ip.addr == 192.0.2.7 matches either endpoint.
           ip.src alone misses replies. Capture filters use different syntax.
-          <a
-            href="https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html"
-            >Review</a
+          <button type="button" aria-haspopup="dialog">Review</button>
+          <template
+            ><p>
+              Use ip.src or ip.dst to narrow the results to a single direction.
+            </p>
+            <h3>Sources</h3>
+            <small>Opens in a new tab</small>
+            <a
+              href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/software-tools-n10-009/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Professor Messer lesson</a
+            ><a
+              href="https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Wireshark display filters</a
+            ></template
           >
         </p>
       </li>
     </ol>
   </details>
+
+  <dialog aria-labelledby="question">
+    <header>
+      <span id="objective"></span>
+      <form method="dialog"><button autofocus>Close</button></form>
+    </header>
+    <h2 id="question"></h2>
+    <p id="answer"></p>
+    <h3>What to remember</h3>
+    <div id="points"></div>
+  </dialog>
+  <script>
+    const card = document.querySelector("dialog");
+    const prompts = document.querySelectorAll("body > ol li p");
+    const textWithoutLabel = (node) => {
+      const copy = node.cloneNode(true);
+      copy
+        .querySelectorAll("strong,button,template")
+        .forEach((el) => el.remove());
+      return copy.textContent.trim();
+    };
+    document.querySelectorAll("details button").forEach((button, i) => {
+      const item = button.closest("li");
+      const label = item.querySelector("strong").textContent;
+      button.setAttribute("aria-label", "Review " + label);
+      button.addEventListener("click", () => {
+        card.querySelector("#objective").textContent = "REVIEW / " + label;
+        card.querySelector("#question").textContent = textWithoutLabel(
+          prompts[i],
+        );
+        card.querySelector("#answer").textContent = textWithoutLabel(
+          item.querySelector("p"),
+        );
+        card
+          .querySelector("#points")
+          .replaceChildren(
+            item.querySelector("template").content.cloneNode(true),
+          );
+        card.showModal();
+        card.scrollTop = 0;
+      });
+    });
+  </script>
 </html>
