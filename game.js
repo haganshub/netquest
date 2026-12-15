@@ -1119,7 +1119,13 @@ function review(i) {
 }
 function settings() {
   view(
-    '<div class="hero"><h1>Settings</h1><div class="panel"><h2>Display</h2>' +
+    '<div class="hero"><h1>Settings</h1><div class="panel">' +
+      (window.trackPicker
+        ? "<h2>Music</h2>" +
+          window.trackPicker() +
+          "<p>Use the speaker in the top bar for volume and mute.</p><hr>"
+        : "") +
+      "<h2>Display</h2>" +
       btn("Reduced motion · " + (s.quiet ? "On" : "Off"), "motion()") +
       "<hr><h2>Save data</h2><p>This browser stores your progress on this device. Clearing site data removes it. Download a copy for your records.</p>" +
       btn("Download progress", "download()") +

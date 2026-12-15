@@ -9,13 +9,15 @@
     next,
     step = 0,
     lastHover = -1;
+  const tracks = ["Lo-fi", "Techno", "Classical"];
   const clips = {},
     key = "netquest.audio.v1",
-    prefs = { music: 30, fx: 45, muted: false };
+    prefs = { track: tracks[0], music: 30, fx: 45, muted: false };
   try {
     const saved = JSON.parse(localStorage.getItem(key));
     for (const k of ["music", "fx"])
       if (saved?.[k] >= 0 && saved[k] <= 100) prefs[k] = Number(saved[k]);
+    if (tracks.includes(saved?.track)) prefs.track = saved.track;
     prefs.muted = saved?.muted === true;
   } catch {}
   const opener = document.createElement("button");
@@ -35,12 +37,40 @@
 #mixer button{font:inherit;color:#58fddd;background:none;border:0;padding:4px;cursor:pointer}
 #mixer div{display:flex;align-items:center;justify-content:space-between}
 @media print{#mixer,#soundButton{display:none}}
+.soundtrack{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.soundtrack button,#mixer .soundtrack button{font:600 14px system-ui;background:#192837;color:#c4d4e4;padding:10px 8px;flex:1;white-space:nowrap;border:1px solid #35495b;border-radius:7px}
+.soundtrack button[aria-pressed=true],#mixer .soundtrack button[aria-pressed=true]{background:#72f6ca;color:#091621;border-color:#72f6ca}
+.soundtrack button:hover,#mixer .soundtrack button:hover{border-color:#72f6ca}
 </style><section popover id="mixer" aria-label="Sound settings"><div><b>Sound</b><button id="muteAll"></button><button popovertarget="mixer" popovertargetaction="hide">Close</button></div>
 <label>Music<output></output><input type="range" aria-label="Music" id="musicVolume"></label>
 <label>Effects<output></output><input type="range" aria-label="Effects" id="fxVolume"></label></section>`,
   );
   const panel = document.querySelector("#mixer"),
     mute = panel.querySelector("#muteAll");
+  window.trackPicker = () =>
+    '<div class="soundtrack" role="group" aria-label="Music track">' +
+    tracks
+      .map(
+        (track) =>
+          `<button type="button" data-track="${track}" aria-pressed="${track === prefs.track}">${track}</button>`,
+      )
+      .join("") +
+    "</div>";
+  panel
+    .querySelector("label")
+    .insertAdjacentHTML("beforebegin", window.trackPicker());
+  document.addEventListener("click", (e) => {
+    const track = e.target.closest?.("[data-track]")?.dataset.track;
+    if (!tracks.includes(track) || track === prefs.track) return;
+    prefs.track = track;
+    document
+      .querySelectorAll("[data-track]")
+      .forEach((b) =>
+        b.setAttribute("aria-pressed", String(b.dataset.track === track)),
+      );
+    update();
+    if (ctx) changeScore();
+  });
   if (!panel.showPopover) {
     panel.hidden = true;
     panel.style.position = "fixed";
@@ -118,7 +148,7 @@
         );
       }
       mix();
-      next = ctx.currentTime + 0.16;
+      changeScore();
       setInterval(schedule, 80);
     }
     if (ctx.state !== "running") ctx.resume().catch(() => {});
@@ -175,10 +205,160 @@
     [34, 53, 57, 60, 62],
     [33, 52, 55, 60, 64],
   ];
+  // Route each arrangement through its own gain so notes already scheduled
+  // on the previous track fade out even during rapid track changes.
+  let score;
+  function changeScore() {
+    const t = ctx.currentTime;
+    if (score) {
+      const old = score;
+      old.gain.cancelScheduledValues(t);
+      old.gain.setTargetAtTime(0, t, 0.042);
+      setTimeout(() => old.disconnect(), 450);
+    }
+    score = ctx.createGain();
+    score.connect(music);
+    score.gain.value = 0;
+    score.gain.setTargetAtTime(1, t, 0.055);
+    next = t + 0.06;
+    step = 0;
+    schedule();
+  }
+  // 124 BPM. Four-on-the-floor kick, offbeat bass, gated minor ninth chords.
+  const synthChords = [
+    [33, 57, 60, 64, 71],
+    [29, 57, 60, 64, 69],
+    [36, 55, 60, 64, 67],
+    [31, 55, 59, 62, 69],
+    [33, 57, 60, 64, 71],
+    [36, 55, 60, 64, 67],
+    [38, 53, 57, 60, 65],
+    [31, 55, 59, 62, 69],
+  ];
+  function techno(bus, bar, i, t) {
+    const [root, ...keys] = synthChords[Math.floor(bar / 2) % 8];
+    const breakBar = bar >= 16 && bar < 20;
+    if (!breakBar && i % 4 === 0 && !(bar === 31 && i >= 12)) {
+      tone(bus, t, 158, 0.54, 0.32, "sine", 43, 0.002);
+      air(bus, t, 2400, 0.038, 0.057);
+    }
+    if (i % 4 === 2) {
+      air(bus, t, 7200, breakBar ? 0.09 : 0.21, 0.05);
+      if (!breakBar) {
+        tone(bus, t, hz(root), 0.54, 0.159, "triangle");
+        tone(bus, t, hz(root + 12), 0.28, 0.045);
+      }
+    }
+    if (i % 8 === 4 && !breakBar) {
+      air(bus, t, 1400, 0.24, 0.113, 2800);
+      air(bus, t + 0.018, 2600, 0.12, 0.061);
+    }
+    if (i === 0 || (i === 11 && bar % 2))
+      keys.forEach((n, k) => {
+        tone(bus, t + 0.02, hz(n), breakBar ? 3 : 1.1, 0.033, "triangle");
+        tone(bus, t + 0.022, hz(n) * 1.005, 1.4, 0.021);
+      });
+    if (bar >= 4 && bar < 31 && [1, 4, 7, 10, 13, 15].includes(i)) {
+      const n =
+        keys[(Math.floor(i / 3) + (bar % 2)) % 4] +
+        (bar >= 20 && i === 13 ? 12 : 0);
+      const osc = ctx.createOscillator(),
+        filter = ctx.createBiquadFilter();
+      osc.type = "sawtooth";
+      osc.frequency.value = hz(n);
+      filter.frequency.setValueAtTime(1100 + 700 * Math.sin(step * 0.022), t);
+      filter.frequency.exponentialRampToValueAtTime(330, t + 0.14);
+      envelope(osc, bus, t, 0.39, 0.075, 0.008, filter);
+      tone(bus, t + 0.363, hz(n), 0.35, 0.026);
+    }
+  }
+  // Original 3/4 piano miniature. Each row carries a left hand triad
+  // and six eighth-note melody positions. Zero lets a note ring.
+  const waltz = [
+    [45, 52, 60, 76, 0, 72, 71, 72, 0],
+    [41, 48, 57, 69, 0, 0, 72, 76, 0],
+    [48, 55, 64, 79, 0, 76, 0, 72, 0],
+    [43, 50, 59, 71, 0, 0, 0, 67, 71],
+    [45, 52, 60, 72, 0, 76, 0, 81, 0],
+    [38, 45, 53, 77, 0, 74, 72, 71, 69],
+    [40, 47, 56, 71, 0, 76, 0, 68, 0],
+    [45, 52, 60, 69, 0, 0, 0, 0, 0],
+    [48, 55, 64, 79, 0, 81, 79, 76, 0],
+    [43, 50, 59, 74, 0, 71, 0, 74, 0],
+    [45, 52, 60, 76, 0, 0, 79, 81, 0],
+    [41, 48, 57, 84, 0, 81, 0, 77, 0],
+    [38, 45, 53, 74, 0, 77, 0, 81, 0],
+    [40, 47, 56, 80, 0, 76, 74, 71, 68],
+    [45, 52, 60, 69, 0, 72, 0, 76, 0],
+    [40, 47, 56, 71, 0, 0, 0, 68, 71],
+  ];
+  function piano(bus, t, n, v) {
+    // The upper partials die away first. Slightly stretch the overtones
+    // and detune a second string to give sustained notes a slow shimmer.
+    const f = hz(n),
+      d = n < 55 ? 3.3 : 2.45;
+    for (const [ratio, level, decay] of [
+      [1, 0.72, 1],
+      [1.0016, 0.29, 0.87],
+      [2.0007, 0.34, 0.68],
+      [3.002, 0.14, 0.5],
+      [4.006, 0.085, 0.28],
+      [5.012, 0.045, 0.18],
+    ]) {
+      const osc = ctx.createOscillator(),
+        g = ctx.createGain();
+      osc.frequency.value = f * ratio;
+      const peak = level * v,
+        end = t + d * decay;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(peak, t + 0.005);
+      g.gain.exponentialRampToValueAtTime(peak * 0.26, t + 0.25 * decay);
+      g.gain.exponentialRampToValueAtTime(0.00001, end);
+      osc.connect(g).connect(bus);
+      osc.start(t);
+      osc.stop(end + 0.01);
+    }
+    air(bus, t, 1050, 0.055, v * 0.08);
+  }
+  function classical(bus, bar, i, t) {
+    const row = waltz[bar % 16],
+      late = [0, 0.012, 0.006, 0.018, 0.008, 0.019][i];
+    const velocity = 0.9 + 0.12 * Math.sin(bar * 0.9);
+    const chordIndex = (bar >= 16 ? [0, 1, 2, 1, 2, 1] : [0, 1, 2, -1, 1, -1])[
+      i
+    ];
+    if (chordIndex >= 0)
+      piano(
+        bus,
+        t + late,
+        row[chordIndex],
+        velocity * (i === 0 ? 0.106 : 0.056),
+      );
+    if (row[i + 3])
+      piano(
+        bus,
+        t + late + 0.011,
+        row[i + 3],
+        velocity * (i % 2 ? 0.092 : 0.127),
+      );
+  }
   function schedule() {
+    const music = score;
     if (ctx.state !== "running" || document.hidden) return;
     if (next < ctx.currentTime) next = ctx.currentTime + 0.03;
     while (next < ctx.currentTime + 0.35) {
+      if (prefs.track !== "Lo-fi") {
+        const fast = prefs.track === "Techno",
+          beats = fast ? 16 : 6;
+        const time = next,
+          bar = Math.floor(step / beats),
+          i = step % beats;
+        next += fast ? 15 / 124 : 30 / 78;
+        step = (step + 1) % (beats * 32);
+        if (!prefs.muted && prefs.music)
+          (fast ? techno : classical)(music, bar, i, time);
+        continue;
+      }
       const bar = Math.floor(step / 16),
         i = step % 16,
         t = next + (i % 2 ? 0.026 : 0),

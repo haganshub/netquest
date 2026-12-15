@@ -52,7 +52,7 @@ function titleScreen() {
     [
       "Settings",
       2,
-      "Motion and save data",
+      "Music, motion and save data",
       "M3 6h5m4 0h9M3 17h10m4 0h4M8 3h4v6H8zM13 14h4v6h-4z",
     ],
   ];
