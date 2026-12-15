@@ -22,6 +22,11 @@ const bank = [
   {
     o: "1.1",
     q: "A switch chooses an exit port from a destination MAC. Which OSI layer handles that lookup?",
+    alternatives: {
+      Network: "Routes packets by IP address.",
+      Transport: "Handles end-to-end delivery using protocols like TCP.",
+      Session: "Manages sessions between applications.",
+    },
     a: "Data link",
     wrong: ["Network", "Transport", "Session"],
     why: "Layer 2 switches frames by MAC address. Routers use IP at Layer 3.",
@@ -31,6 +36,11 @@ const bank = [
   {
     o: "1.1",
     q: "An app needs ordered delivery and retransmission. Which OSI layer provides TCP?",
+    alternatives: {
+      Network: "Selects routes between networks.",
+      "Data link": "Delivers frames on a local link.",
+      Presentation: "Handles data representation and encoding.",
+    },
     a: "Transport",
     wrong: ["Network", "Data link", "Presentation"],
     why: "TCP uses sequence numbers and acknowledgments at Layer 4.",
@@ -40,6 +50,12 @@ const bank = [
   {
     o: "1.2",
     q: "A web farm needs one front-end address and automatic removal of unhealthy backends. Pick the device.",
+    alternatives: {
+      "Access point": "Bridges wireless clients onto a LAN.",
+      "Media converter": "Changes the signal or medium.",
+      "Layer 2 switch":
+        "Forwards frames by MAC without checking web server health.",
+    },
     a: "Load balancer",
     wrong: ["Access point", "Media converter", "Layer 2 switch"],
     why: "Health checks let a load balancer stop sending new sessions to failed servers.",
@@ -49,6 +65,11 @@ const bank = [
   {
     o: "1.2",
     q: "A laptop joins a Wi-Fi network. Which device bridges its frames onto the wired LAN?",
+    alternatives: {
+      Modem: "Adapts signals for a provider link.",
+      "IDS sensor": "Monitors traffic for suspicious activity.",
+      "Patch panel": "Terminates cables without forwarding traffic.",
+    },
     a: "Access point",
     wrong: ["Modem", "IDS sensor", "Patch panel"],
     why: "An AP bridges wireless stations to the distribution network.",
@@ -58,6 +79,11 @@ const bank = [
   {
     o: "1.3",
     q: "You rent VMs and patch the guest operating systems yourself. Which service model fits?",
+    alternatives: {
+      SaaS: "Delivers a ready-to-use application.",
+      PaaS: "The provider manages the underlying OS.",
+      FaaS: "Runs individual functions on managed infrastructure.",
+    },
     a: "IaaS",
     wrong: ["SaaS", "PaaS", "FaaS"],
     why: "Infrastructure as a service leaves guest operating systems to the customer.",
@@ -67,6 +93,12 @@ const bank = [
   {
     o: "1.3",
     q: "Your team deploys code. The provider patches the runtime and OS. Which platform fits?",
+    alternatives: {
+      IaaS: "You manage the guest OS and runtime.",
+      Colocation: "You supply equipment and rent facility space.",
+      "Bare metal rental":
+        "You rent physical hardware and typically manage its software.",
+    },
     a: "PaaS",
     wrong: ["IaaS", "Colocation", "Bare metal rental"],
     why: "Platform as a service supplies a managed runtime for your code.",
@@ -85,6 +117,11 @@ const bank = [
   {
     o: "1.4",
     q: "Which transport normally carries a DHCPv4 client request to server port 67?",
+    alternatives: {
+      TCP: "DHCP starts with a datagram before the client has a configured address or TCP connection.",
+      ICMP: "Carries network control and error messages.",
+      ESP: "Protects IP traffic as part of IPsec.",
+    },
     a: "UDP",
     wrong: ["TCP", "ICMP", "ESP"],
     why: "DHCPv4 uses UDP. Clients listen on 68 and servers on 67.",
@@ -94,6 +131,11 @@ const bank = [
   {
     o: "1.5",
     q: "Which medium handles a 2 km 10GBASE-LR link between buildings?",
+    alternatives: {
+      "Cat 6A": "A standard 10GBASE-T copper channel reaches only 100 m.",
+      "RG-6": "Coaxial cable cannot connect to LR optical interfaces.",
+      "OM1 multimode": "LR optics are specified for single-mode fiber.",
+    },
     a: "Single-mode fiber",
     wrong: ["Cat 6A", "RG-6", "OM1 multimode"],
     why: "LR optics use single-mode fiber for long links. Check both transceivers and the loss budget.",
@@ -112,6 +154,11 @@ const bank = [
   {
     o: "1.6",
     q: "Which design connects every leaf to every spine with no direct leaf-to-leaf links?",
+    alternatives: {
+      Ring: "Each node connects to neighbors along a loop.",
+      Bus: "Devices share one backbone.",
+      "Full mesh": "Every pair connects directly, including pairs of leaves.",
+    },
     a: "Spine and leaf",
     wrong: ["Ring", "Bus", "Full mesh"],
     why: "Traffic between leaves crosses a spine, giving predictable hop counts.",
@@ -121,6 +168,13 @@ const bank = [
   {
     o: "1.6",
     q: "A star loses its only central switch. What fails?",
+    alternatives: {
+      "Only the last port":
+        "The failure affects the central device shared by every port.",
+      "Only broadcasts": "Unicast frames also depend on the switch.",
+      "Only routed packets":
+        "Even local traffic between spokes needs the switch.",
+    },
     a: "All paths through that switch",
     wrong: ["Only the last port", "Only broadcasts", "Only routed packets"],
     why: "Each spoke depends on the central switch for communication with other spokes.",
@@ -130,6 +184,12 @@ const bank = [
   {
     o: "1.7",
     q: "Which address is private under RFC 1918?",
+    alternatives: {
+      "172.32.4.9": "The private block ends at 172.31.255.255.",
+      "169.254.9.8": "This belongs to the IPv4 link-local range.",
+      "100.64.0.1":
+        "This belongs to shared address space for carrier-grade NAT.",
+    },
     a: "172.31.4.9",
     wrong: ["172.32.4.9", "169.254.9.8", "100.64.0.1"],
     why: "The private 172.16.0.0/12 range ends at 172.31.255.255.",
@@ -148,6 +208,11 @@ const bank = [
   {
     o: "1.8",
     q: "Which VXLAN field separates tenant segments that reuse VLAN IDs?",
+    alternatives: {
+      TTL: "Limits packet lifetime.",
+      FCS: "Detects frame corruption.",
+      MSS: "Limits TCP segment payload size.",
+    },
     a: "VNI",
     wrong: ["TTL", "FCS", "MSS"],
     why: "The 24-bit VXLAN Network Identifier labels each overlay segment.",
@@ -157,6 +222,11 @@ const bank = [
   {
     o: "1.8",
     q: "A server runs IPv4 and IPv6 at the same time. What is this called?",
+    alternatives: {
+      NAT64: "Translates between IPv6 and IPv4.",
+      PAT: "Distinguishes translated sessions by port.",
+      Tunneling: "Wraps one protocol inside another for transit.",
+    },
     a: "Dual stack",
     wrong: ["NAT64", "PAT", "Tunneling"],
     why: "Dual stack supports both protocol families directly.",
@@ -166,6 +236,11 @@ const bank = [
   {
     o: "2.1",
     q: "10.2.5.6 matches three installed routes. Which wins?",
+    alternatives: {
+      "10.0.0.0/8": "Matches only the first eight bits of the destination.",
+      "0.0.0.0/0": "The default route loses to any more specific match.",
+      "10.2.6.0/24": "The third octet must be 6, but the destination has 5.",
+    },
     a: "10.2.0.0/16",
     wrong: ["10.0.0.0/8", "0.0.0.0/0", "10.2.6.0/24"],
     why: "The /24 misses the destination. The /16 is the longest match.",
@@ -175,6 +250,13 @@ const bank = [
   {
     o: "2.1",
     q: "An office shares one public IPv4 address across many TCP sessions. What distinguishes translations?",
+    alternatives: {
+      "VLAN IDs": "Identify Layer 2 segments.",
+      "MAC addresses on the internet":
+        "MAC addresses change across routed hops.",
+      "DNS aliases":
+        "Name aliases cannot distinguish simultaneous TCP sessions.",
+    },
     a: "Port numbers",
     wrong: ["VLAN IDs", "MAC addresses on the internet", "DNS aliases"],
     why: "PAT tracks translated ports so replies return to the right session.",
@@ -184,6 +266,11 @@ const bank = [
   {
     o: "2.1",
     q: "Which internal routing protocol floods link-state advertisements and runs SPF?",
+    alternatives: {
+      BGP: "Exchanges path information between autonomous systems.",
+      RIP: "Uses distance vectors and hop counts.",
+      HSRP: "Provides gateway redundancy.",
+    },
     a: "OSPF",
     wrong: ["BGP", "RIP", "HSRP"],
     why: "OSPF builds a link-state database and computes shortest paths.",
@@ -193,6 +280,11 @@ const bank = [
   {
     o: "2.1",
     q: "Two routers share a virtual gateway address for failover. What category of protocol does this?",
+    alternatives: {
+      IGP: "Exchanges routes within an autonomous system.",
+      STP: "Prevents Layer 2 loops.",
+      NTP: "Synchronizes clocks.",
+    },
     a: "FHRP",
     wrong: ["IGP", "STP", "NTP"],
     why: "A first hop redundancy protocol keeps the gateway reachable if one router fails.",
@@ -202,6 +294,13 @@ const bank = [
   {
     o: "2.2",
     q: "A trunk permits 10 and 20. VLAN 30 exists at both ends but cannot cross. Keep existing traffic. What change fits?",
+    alternatives: {
+      "Replace the list with 30": "Removes VLANs 10 and 20 from the list.",
+      "Set the link to access mode":
+        "An ordinary access port carries one untagged data VLAN.",
+      "Disable STP":
+        "Changing loop prevention cannot add a VLAN to the allowed list.",
+    },
     a: "Add 30 to the allowed list",
     wrong: [
       "Replace the list with 30",
@@ -215,6 +314,11 @@ const bank = [
   {
     o: "2.2",
     q: "A redundant Layer 2 path must stay available without causing loops. Which protocol blocks redundant forwarding paths?",
+    alternatives: {
+      OSPF: "Computes Layer 3 routes.",
+      NTP: "Synchronizes clocks.",
+      ARP: "Resolves IPv4 addresses to local hardware addresses.",
+    },
     a: "STP",
     wrong: ["OSPF", "NTP", "ARP"],
     why: "Spanning tree builds a loop-free topology and can reconverge after a failure.",
@@ -224,6 +328,11 @@ const bank = [
   {
     o: "2.2",
     q: "Which standard tags Ethernet frames so multiple VLANs can share a trunk?",
+    alternatives: {
+      "802.1X": "Controls port-based access.",
+      "802.11ax": "Defines Wi-Fi 6.",
+      "802.3af": "Defines power delivery over Ethernet.",
+    },
     a: "802.1Q",
     wrong: ["802.1X", "802.11ax", "802.3af"],
     why: "802.1Q adds VLAN information. 802.1X controls network access.",
@@ -233,6 +342,11 @@ const bank = [
   {
     o: "2.2",
     q: "Bundle four Ethernet links into one logical link with negotiation. Which protocol?",
+    alternatives: {
+      LLDP: "Advertises information to directly connected neighbors.",
+      DHCP: "Leases IP configuration to clients.",
+      VRRP: "Provides a redundant virtual router.",
+    },
     a: "LACP",
     wrong: ["LLDP", "DHCP", "VRRP"],
     why: "LACP negotiates aggregation. A single flow may still use just one member.",
@@ -242,6 +356,11 @@ const bank = [
   {
     o: "2.3",
     q: "Three nearby US APs use 20 MHz channels at 2.4 GHz. Pick a conventional nonoverlapping plan.",
+    alternatives: {
+      "1, 2, 3": "Adjacent centers are only 5 MHz apart.",
+      "3, 6, 9": "Three channel steps give only 15 MHz of separation.",
+      "6, 7, 11": "Channels 6 and 7 overlap heavily.",
+    },
     a: "1, 6, 11",
     wrong: ["1, 2, 3", "3, 6, 9", "6, 7, 11"],
     why: "Channels are spaced only 5 MHz apart. Adjacent numbers overlap.",
@@ -251,6 +370,11 @@ const bank = [
   {
     o: "2.3",
     q: "Which identifier normally distinguishes one AP radio’s basic service set from another with the same network name?",
+    alternatives: {
+      SSID: "Identifies a wireless network shared by several radios.",
+      ESSID: "Names the extended service set shared across APs.",
+      VNI: "Identifies a VXLAN segment.",
+    },
     a: "BSSID",
     wrong: ["SSID", "ESSID", "VNI"],
     why: "A BSSID typically uses a MAC address. Multiple APs can advertise the same SSID.",
@@ -260,6 +384,11 @@ const bank = [
   {
     o: "2.3",
     q: "Which personal Wi-Fi security mode uses SAE to authenticate clients?",
+    alternatives: {
+      "WPA2-Personal": "Uses a pre-shared key for personal authentication.",
+      WEP: "Uses an older shared-key scheme based on RC4.",
+      Open: "Ordinary open access has no password authentication.",
+    },
     a: "WPA3-Personal",
     wrong: ["WPA2-Personal", "WEP", "Open"],
     why: "WPA3-Personal uses Simultaneous Authentication of Equals.",
@@ -269,6 +398,13 @@ const bank = [
   {
     o: "2.3",
     q: "You need a point-to-point wireless link down a narrow corridor. Which antenna concentrates energy toward the far end?",
+    alternatives: {
+      Omnidirectional: "Spreads coverage around the antenna horizontally.",
+      "Isotropic reference":
+        "An ideal isotropic radiator spreads energy equally in every direction.",
+      "Ceiling omni":
+        "Designed for surrounding coverage instead of a narrow point-to-point beam.",
+    },
     a: "Directional",
     wrong: ["Omnidirectional", "Isotropic reference", "Ceiling omni"],
     why: "A directional antenna focuses energy in a smaller angle. Alignment matters.",
@@ -287,6 +423,11 @@ const bank = [
   {
     o: "2.4",
     q: "Which rack component terminates permanent copper runs and accepts short jumpers to the switch?",
+    alternatives: {
+      UPS: "Supplies backup power.",
+      PDU: "Distributes electrical power.",
+      "Cable tray": "Supports cable runs without terminating them.",
+    },
     a: "Patch panel",
     wrong: ["UPS", "PDU", "Cable tray"],
     why: "Permanent runs stay fixed while patch cords handle moves.",
@@ -296,6 +437,13 @@ const bank = [
   {
     o: "2.4",
     q: "Which device keeps a switch powered through a short utility outage using batteries?",
+    alternatives: {
+      "Passive PDU":
+        "Distributes incoming power and has no battery of its own.",
+      "Patch panel": "Terminates network cables.",
+      "Surge strip":
+        "Suppresses voltage spikes without supplying backup energy.",
+    },
     a: "UPS",
     wrong: ["Passive PDU", "Patch panel", "Surge strip"],
     why: "A UPS stores energy. A surge strip alone supplies no backup power.",
@@ -305,6 +453,11 @@ const bank = [
   {
     o: "2.4",
     q: "Which cooling layout puts server intakes face to face?",
+    alternatives: {
+      "Hot aisle": "Groups exhaust sides together.",
+      "Rear exhaust aisle": "Faces the backs of servers toward each other.",
+      "Unventilated rack": "Traps heat and provides no intake airflow plan.",
+    },
     a: "Cold aisle",
     wrong: ["Hot aisle", "Rear exhaust aisle", "Unventilated rack"],
     why: "Cold aisles feed cool air to intakes. Hot aisles collect exhaust.",
@@ -314,6 +467,11 @@ const bank = [
   {
     o: "3.1",
     q: "Before replacing a gateway, which document lists the trigger and steps to restore the previous setup?",
+    alternatives: {
+      "Rack elevation": "Shows physical rack positions.",
+      "Asset register": "Lists equipment and ownership.",
+      SLA: "Defines service commitments.",
+    },
     a: "Rollback plan",
     wrong: ["Rack elevation", "Asset register", "SLA"],
     why: "A rollback plan defines when to revert and how to confirm recovery.",
@@ -323,6 +481,11 @@ const bank = [
   {
     o: "3.1",
     q: "Which system tracks subnet allocations and available addresses centrally?",
+    alternatives: {
+      Syslog: "Collects event messages.",
+      NTP: "Synchronizes clocks.",
+      RADIUS: "Handles network access authentication and accounting.",
+    },
     a: "IPAM",
     wrong: ["Syslog", "NTP", "RADIUS"],
     why: "IP address management records address use across scopes and subnets.",
@@ -332,6 +495,11 @@ const bank = [
   {
     o: "3.1",
     q: "Which drawing best locates an appliance by rack unit?",
+    alternatives: {
+      "Logical topology": "Shows how networks connect logically.",
+      "VLAN map": "Shows broadcast domain membership.",
+      "Data flow diagram": "Shows how information moves between systems.",
+    },
     a: "Rack elevation",
     wrong: ["Logical topology", "VLAN map", "Data flow diagram"],
     why: "An elevation records physical positions. Logical diagrams describe connections.",
@@ -341,6 +509,12 @@ const bank = [
   {
     o: "3.2",
     q: "Which SNMPv3 level provides authenticated and encrypted polling?",
+    alternatives: {
+      authNoPriv: "Authenticates messages but leaves the payload readable.",
+      noAuthNoPriv: "Provides neither authentication nor encryption.",
+      "Community string":
+        "A community string alone provides no payload encryption.",
+    },
     a: "authPriv",
     wrong: ["authNoPriv", "noAuthNoPriv", "Community string"],
     why: "Privacy encrypts the payload. Authentication verifies the sender and integrity.",
@@ -350,6 +524,12 @@ const bank = [
   {
     o: "3.2",
     q: "You need source, destination and byte counts without storing packet payloads. Choose the data source.",
+    alternatives: {
+      "Full packet captures":
+        "Full captures retain the payloads you want to avoid storing.",
+      "Rack diagrams": "Show equipment placement.",
+      "DNS zone files": "Store DNS resource records.",
+    },
     a: "Flow records",
     wrong: ["Full packet captures", "Rack diagrams", "DNS zone files"],
     why: "Flow records summarize conversations and volume.",
@@ -359,6 +539,12 @@ const bank = [
   {
     o: "3.2",
     q: "How can you tell whether today's 65% link utilization is unusual for Monday morning?",
+    alternatives: {
+      "Check the rack height": "Physical dimensions give no traffic history.",
+      "Restart the interface":
+        "Disrupts traffic without establishing normal demand.",
+      "Change the subnet": "Changes addressing without explaining utilization.",
+    },
     a: "Compare against a time-matched baseline",
     wrong: [
       "Check the rack height",
@@ -372,6 +558,12 @@ const bank = [
   {
     o: "3.3",
     q: "A business can lose 15 minutes of records and tolerate four hours offline. What is its RPO?",
+    alternatives: {
+      "4 hours": "This is the downtime tolerance, or RTO.",
+      "4 hours 15 minutes":
+        "Data loss and downtime are separate targets that cannot be added.",
+      Zero: "Zero would require no lost transactions.",
+    },
     a: "15 minutes",
     wrong: ["4 hours", "4 hours 15 minutes", "Zero"],
     why: "Recovery point measures tolerable data loss. Recovery time measures downtime.",
@@ -381,6 +573,12 @@ const bank = [
   {
     o: "3.3",
     q: "Which recovery site has running systems and up-to-date replicated data ready for rapid cutover?",
+    alternatives: {
+      "Cold site": "Needs equipment or systems prepared before use.",
+      "Empty leased space":
+        "Requires installation before operations can resume.",
+      "Offline archive": "Stores data without running the service.",
+    },
     a: "Hot site",
     wrong: ["Cold site", "Empty leased space", "Offline archive"],
     why: "A hot site minimizes setup time at a higher operating cost.",
@@ -390,6 +588,11 @@ const bank = [
   {
     o: "3.3",
     q: "A team measures average elapsed time to restore failed links. Which metric is this?",
+    alternatives: {
+      MTBF: "Measures average time between failures.",
+      RPO: "Measures tolerable data loss.",
+      TTL: "Limits packet lifetime or cache duration.",
+    },
     a: "MTTR",
     wrong: ["MTBF", "RPO", "TTL"],
     why: "Mean time to repair measures recovery duration. MTBF measures time between failures.",
@@ -399,6 +602,11 @@ const bank = [
   {
     o: "3.4",
     q: "A client received DHCPOFFER. Which message does it normally send next?",
+    alternatives: {
+      DHCPACK: "The server sends this after accepting the request.",
+      DHCPDISCOVER: "The client already sent this to find servers.",
+      DHCPNAK: "The server sends this to reject a request.",
+    },
     a: "DHCPREQUEST",
     wrong: ["DHCPACK", "DHCPDISCOVER", "DHCPNAK"],
     why: "The client requests the offered address. The server confirms with DHCPACK.",
@@ -408,6 +616,11 @@ const bank = [
   {
     o: "3.4",
     q: "Which DNS record maps a host name directly to an IPv6 address?",
+    alternatives: {
+      A: "Holds an IPv4 address.",
+      MX: "Names a mail exchanger.",
+      PTR: "Maps a reverse lookup name back to a hostname.",
+    },
     a: "AAAA",
     wrong: ["A", "MX", "PTR"],
     why: "AAAA holds IPv6 addresses. A holds IPv4 addresses.",
@@ -426,6 +639,11 @@ const bank = [
   {
     o: "3.4",
     q: "Which service aligns clocks so logs can be correlated across switches?",
+    alternatives: {
+      LDAP: "Queries directory services.",
+      SFTP: "Transfers files securely.",
+      DNS: "Resolves names and other resource records.",
+    },
     a: "NTP",
     wrong: ["LDAP", "SFTP", "DNS"],
     why: "Network Time Protocol synchronizes clocks, usually over UDP 123.",
@@ -444,6 +662,11 @@ const bank = [
   {
     o: "3.5",
     q: "Production routing failed. A separate console server still reaches the router. What kind of access is this?",
+    alternatives: {
+      "In-band": "Relies on the production network for management.",
+      "Split tunnel": "Describes which traffic enters a VPN.",
+      "Port mirror": "Copies frames for monitoring.",
+    },
     a: "Out-of-band",
     wrong: ["In-band", "Split tunnel", "Port mirror"],
     why: "The management path remains independent of the failed production route.",
@@ -453,6 +676,12 @@ const bank = [
   {
     o: "3.5",
     q: "Which VPN sends only selected corporate prefixes into the tunnel?",
+    alternatives: {
+      "Full tunnel": "Sends all client traffic through the VPN.",
+      "Layer 2 loop": "A switching fault that can circulate frames.",
+      "Port aggregation":
+        "Combines physical links into one logical connection.",
+    },
     a: "Split tunnel",
     wrong: ["Full tunnel", "Layer 2 loop", "Port aggregation"],
     why: "Split tunneling routes other destinations through the client's normal path.",
@@ -462,6 +691,11 @@ const bank = [
   {
     o: "4.1",
     q: "A password and a PIN both prove which factor?",
+    alternatives: {
+      Possession: "Requires something you have, such as a hardware key.",
+      Inherence: "Requires a personal characteristic such as a fingerprint.",
+      Location: "Depends on where the user is connecting from.",
+    },
     a: "Knowledge",
     wrong: ["Possession", "Inherence", "Location"],
     why: "Both are things you know. Add a hardware key for a separate possession factor.",
@@ -471,6 +705,11 @@ const bank = [
   {
     o: "4.1",
     q: "Which AAA function records session duration and resource use?",
+    alternatives: {
+      Authentication: "Establishes identity.",
+      Authorization: "Determines permitted actions.",
+      Availability: "Describes whether a service is accessible.",
+    },
     a: "Accounting",
     wrong: ["Authentication", "Authorization", "Availability"],
     why: "Accounting records activity. Authorization decides which actions are allowed.",
@@ -480,6 +719,11 @@ const bank = [
   {
     o: "4.1",
     q: "A technician can read switch status but cannot change configuration. Which principle fits?",
+    alternatives: {
+      "High availability": "Keeps services running during failures.",
+      Nonrepudiation: "Helps establish who performed an action.",
+      "Open access": "Allows more access than the technician needs.",
+    },
     a: "Least privilege",
     wrong: ["High availability", "Nonrepudiation", "Open access"],
     why: "Grant only the permissions needed for assigned tasks.",
@@ -489,6 +733,11 @@ const bank = [
   {
     o: "4.1",
     q: "Which service commonly handles centralized AAA for enterprise Wi-Fi through an AP?",
+    alternatives: {
+      DHCP: "Assigns client network settings.",
+      NTP: "Synchronizes clocks.",
+      SNMP: "Monitors and manages devices.",
+    },
     a: "RADIUS",
     wrong: ["DHCP", "NTP", "SNMP"],
     why: "The AP or controller forwards authentication requests to a RADIUS server.",
@@ -498,6 +747,12 @@ const bank = [
   {
     o: "4.1",
     q: "What does DNSSEC add to validated DNS responses?",
+    alternatives: {
+      Confidentiality: "Signed DNS data can still be read.",
+      "Faster address leasing": "DHCP handles address leasing.",
+      "Transport encryption":
+        "Transport encryption requires a separate mechanism such as DNS over TLS.",
+    },
     a: "Origin authentication and integrity",
     wrong: [
       "Confidentiality",
@@ -511,6 +766,13 @@ const bank = [
   {
     o: "4.2",
     q: "Two DHCP offers arrive. One advertises an unauthorized gateway from a desk port. What should you investigate?",
+    alternatives: {
+      "Expired TLS certificate":
+        "A web certificate cannot generate a DHCP offer.",
+      "DNS TTL": "Controls DNS caching rather than gateway assignment.",
+      "Duplex mismatch":
+        "Can corrupt frames but cannot create an alternate offer with its own gateway.",
+    },
     a: "Rogue DHCP service",
     wrong: ["Expired TLS certificate", "DNS TTL", "Duplex mismatch"],
     why: "An unexpected source and gateway suggest an unauthorized server. Multiple offers alone can be valid.",
@@ -520,6 +782,11 @@ const bank = [
   {
     o: "4.2",
     q: "An unapproved access point is plugged into an office switch. What is it called?",
+    alternatives: {
+      "Authorized mesh node": "The installation lacks approval.",
+      "Captive portal": "A web page that controls network sign-in.",
+      "Wireless controller": "Manages access points centrally.",
+    },
     a: "Rogue AP",
     wrong: ["Authorized mesh node", "Captive portal", "Wireless controller"],
     why: "An AP connected without approval is rogue even if installed by mistake.",
@@ -529,6 +796,12 @@ const bank = [
   {
     o: "4.2",
     q: "An email impersonates payroll and asks staff to disclose sign-in details. Which threat fits?",
+    alternatives: {
+      Tailgating: "Involves following someone into a restricted area.",
+      "Shoulder surfing":
+        "Involves watching someone enter sensitive information.",
+      "VLAN mismatch": "A switching configuration issue.",
+    },
     a: "Phishing",
     wrong: ["Tailgating", "Shoulder surfing", "VLAN mismatch"],
     why: "Phishing uses deceptive messages to solicit sensitive information.",
@@ -538,6 +811,11 @@ const bank = [
   {
     o: "4.2",
     q: "A visitor follows a badge holder through a restricted door without presenting credentials. Which risk fits?",
+    alternatives: {
+      Phishing: "Uses deceptive messages to solicit information.",
+      "DNS poisoning": "Corrupts name resolution.",
+      "Route flapping": "Describes repeated routing changes.",
+    },
     a: "Tailgating",
     wrong: ["Phishing", "DNS poisoning", "Route flapping"],
     why: "Tailgating bypasses individual physical access checks.",
@@ -547,6 +825,12 @@ const bank = [
   {
     o: "4.3",
     q: "Guests have their own VLAN. Routing permits every subnet. What enforces a ban on guest traffic to staff devices?",
+    alternatives: {
+      "New SSID name": "A different name leaves routing permissions intact.",
+      "Longer DHCP lease": "Changes how long clients keep addresses.",
+      "Additional trunk":
+        "Carries VLAN traffic without enforcing an access policy.",
+    },
     a: "Inter-VLAN ACL",
     wrong: ["New SSID name", "Longer DHCP lease", "Additional trunk"],
     why: "A separate VLAN splits broadcast domains. A routing policy controls traffic between them.",
@@ -556,6 +840,11 @@ const bank = [
   {
     o: "4.3",
     q: "Which standard supports port-based access control before granting regular network access?",
+    alternatives: {
+      "802.1Q": "Tags VLAN traffic.",
+      "802.3at": "Supplies power over Ethernet.",
+      "802.11ac": "Defines Wi-Fi 5.",
+    },
     a: "802.1X",
     wrong: ["802.1Q", "802.3at", "802.11ac"],
     why: "802.1X uses a supplicant, an authenticator and an authentication server.",
@@ -565,6 +854,12 @@ const bank = [
   {
     o: "4.3",
     q: "A switch still runs with its factory admin password. Which action directly addresses this risk?",
+    alternatives: {
+      "Change the hostname":
+        "Changes the device label while the password stays valid.",
+      "Add a VLAN": "A new segment leaves the default credentials usable.",
+      "Increase MTU": "Changes packet size limits.",
+    },
     a: "Set unique admin credentials",
     wrong: ["Change the hostname", "Add a VLAN", "Increase MTU"],
     why: "Default credentials may be widely known. Replace them before deployment.",
@@ -574,6 +869,11 @@ const bank = [
   {
     o: "4.3",
     q: "Which segment typically hosts internet-facing services isolated from the internal LAN?",
+    alternatives: {
+      "Management VLAN": "Intended for administrative access.",
+      "Native VLAN": "Classifies untagged traffic on a trunk.",
+      Loopback: "A local logical interface cannot isolate public servers.",
+    },
     a: "Screened subnet",
     wrong: ["Management VLAN", "Native VLAN", "Loopback"],
     why: "A screened subnet lets policy limit traffic between public services and internal hosts.",
@@ -583,6 +883,11 @@ const bank = [
   {
     o: "4.3",
     q: "Which control can restrict an access port to a configured number of learned MAC addresses?",
+    alternatives: {
+      NAT: "Translates network addresses.",
+      DNSSEC: "Validates signed DNS records.",
+      NTP: "Synchronizes clocks.",
+    },
     a: "Port security",
     wrong: ["NAT", "DNSSEC", "NTP"],
     why: "Port security limits MAC learning on the port. It does not establish user identity.",
@@ -592,6 +897,12 @@ const bank = [
   {
     o: "5.1",
     q: "A user reports intermittent disconnects. What comes before choosing a cause?",
+    alternatives: {
+      "Replace the core switch":
+        "Replacing shared equipment before identifying scope risks wider disruption.",
+      "Reset every AP": "Disconnects clients and can erase useful symptoms.",
+      "Close the ticket": "The fault still needs investigation.",
+    },
     a: "Gather symptoms and scope",
     wrong: ["Replace the core switch", "Reset every AP", "Close the ticket"],
     why: "Identify affected users, timing and recent changes first.",
@@ -601,6 +912,12 @@ const bank = [
   {
     o: "5.1",
     q: "You suspect a faulty patch lead. Which test isolates that variable?",
+    alternatives: {
+      "Replace the switch and lead":
+        "Changes two variables so the cause stays unclear.",
+      "Disable routing": "Affects other traffic without isolating the cable.",
+      "Change three settings": "Makes it hard to tell which change mattered.",
+    },
     a: "Swap only the lead for a known-good one",
     wrong: [
       "Replace the switch and lead",
@@ -614,6 +931,11 @@ const bank = [
   {
     o: "5.1",
     q: "After verifying service and preventive measures, what closes the troubleshooting process?",
+    alternatives: {
+      "Start a new theory": "Full verification already confirmed the fix.",
+      "Erase the logs": "Removes evidence needed for future incidents.",
+      "Reboot again": "Adds disruption after successful verification.",
+    },
     a: "Document findings and outcomes",
     wrong: ["Start a new theory", "Erase the logs", "Reboot again"],
     why: "Record the cause, actions and results so the next technician can use them.",
@@ -623,6 +945,12 @@ const bank = [
   {
     o: "5.2",
     q: "Which tool checks conductor order and opens in a copper run?",
+    alternatives: {
+      "Toner alone":
+        "Helps trace a cable but cannot verify every pin connection.",
+      "Optical power meter": "Measures optical signal strength.",
+      "Spectrum analyzer": "Measures signal energy across frequencies.",
+    },
     a: "Wire-map tester",
     wrong: ["Toner alone", "Optical power meter", "Spectrum analyzer"],
     why: "A wire map compares pin connections end to end.",
@@ -632,6 +960,12 @@ const bank = [
   {
     o: "5.2",
     q: "Which instrument locates a break along an optical fiber from reflected light?",
+    alternatives: {
+      "Copper TDR": "Uses electrical reflections on copper.",
+      "Punchdown tool": "Terminates conductors on a block.",
+      Multimeter:
+        "Measures electrical properties without locating optical reflections.",
+    },
     a: "OTDR",
     wrong: ["Copper TDR", "Punchdown tool", "Multimeter"],
     why: "An optical time-domain reflectometer converts reflection timing into distance.",
@@ -641,6 +975,12 @@ const bank = [
   {
     o: "5.2",
     q: "A switch accumulates FCS errors on one copper link. What should you inspect first?",
+    alternatives: {
+      "DNS records": "Name resolution happens above the frame check.",
+      "Route preference":
+        "Route selection cannot explain damage to received frames.",
+      "DHCP lease time": "Lease duration affects address renewal.",
+    },
     a: "Cabling and terminations",
     wrong: ["DNS records", "Route preference", "DHCP lease time"],
     why: "A failed frame check indicates corruption. Inspect the physical path and interface settings.",
@@ -650,6 +990,11 @@ const bank = [
   {
     o: "5.3",
     q: "A Windows host expects DHCP but shows 169.254.8.9/16. What should you check first?",
+    alternatives: {
+      "Web certificate": "Validates a website after connectivity exists.",
+      "NTP stratum": "Describes distance from a time reference.",
+      "MX preference": "Sets mail exchanger priority.",
+    },
     a: "DHCP exchange",
     wrong: ["Web certificate", "NTP stratum", "MX preference"],
     why: "IPv4 link-local addressing suggests no usable lease. Check DISCOVER and OFFER before blaming the server.",
@@ -659,6 +1004,12 @@ const bank = [
   {
     o: "5.3",
     q: "A client reaches local hosts but no remote subnet by IP. Its route table has no default or remote routes. What is missing?",
+    alternatives: {
+      "DNS suffix":
+        "Helps complete short hostnames but the failure also affects direct IP traffic.",
+      "MX record": "Selects a mail server.",
+      "Wireless key": "Local connectivity already works.",
+    },
     a: "Default gateway route",
     wrong: ["DNS suffix", "MX record", "Wireless key"],
     why: "Without a matching route the client cannot forward remote traffic to a router.",
@@ -668,6 +1019,13 @@ const bank = [
   {
     o: "5.3",
     q: "Connections by IP work. Name lookups to the configured resolver time out. What should you check?",
+    alternatives: {
+      "Rack airflow":
+        "A cooling problem is less consistent with failure limited to DNS.",
+      "PoE budget": "Power availability alone cannot test the resolver.",
+      "Fiber polarity":
+        "A reversed fiber pair would usually prevent the working IP connection.",
+    },
     a: "DNS server reachability",
     wrong: ["Rack airflow", "PoE budget", "Fiber polarity"],
     why: "The IP path to the service works. Test the resolver separately.",
@@ -686,6 +1044,13 @@ const bank = [
   {
     o: "5.4",
     q: "An uplink reaches line rate each lunch hour and its output queue drops packets. What best explains this?",
+    alternatives: {
+      "Wrong DNS record":
+        "A bad mapping can send clients to the wrong host but cannot explain a saturated output queue by itself.",
+      "Duplicate hostname":
+        "Naming conflicts do not explain sustained line-rate traffic.",
+      "Dead fiber": "A dead link would carry no traffic.",
+    },
     a: "Congestion",
     wrong: ["Wrong DNS record", "Duplicate hostname", "Dead fiber"],
     why: "Traffic arrives faster than the link can drain its queue.",
@@ -695,6 +1060,11 @@ const bank = [
   {
     o: "5.4",
     q: "A 1 Gbps link delivers 620 Mbps of useful application data. Which value describes measured application goodput?",
+    alternatives: {
+      "1 Gbps": "The nominal link capacity.",
+      "380 Mbps": "The difference between capacity and useful throughput.",
+      "1.62 Gbps": "Adds two overlapping measures and exceeds line rate.",
+    },
     a: "620 Mbps",
     wrong: ["1 Gbps", "380 Mbps", "1.62 Gbps"],
     why: "Goodput counts delivered application payload. Link speed describes capacity.",
@@ -704,6 +1074,11 @@ const bank = [
   {
     o: "5.5",
     q: "Which Windows command shows full adapter settings including DHCP server and lease details?",
+    alternatives: {
+      "arp -a": "Displays cached IPv4 neighbors.",
+      "route print": "Displays routing tables.",
+      "netstat -an": "Displays connections and listening ports numerically.",
+    },
     a: "ipconfig /all",
     wrong: ["arp -a", "route print", "netstat -an"],
     why: "ipconfig /all includes addressing, DNS servers and DHCP lease information.",
@@ -713,6 +1088,11 @@ const bank = [
   {
     o: "5.5",
     q: "Which tool queries a specific resolver for DNS records?",
+    alternatives: {
+      ping: "Tests reachability and normally uses the configured resolver.",
+      arp: "Displays or modifies IPv4 neighbor entries.",
+      tracert: "Traces network hops.",
+    },
     a: "dig",
     wrong: ["ping", "arp", "tracert"],
     why: "dig lets you choose a server, name and record type.",
@@ -722,6 +1102,11 @@ const bank = [
   {
     o: "5.5",
     q: "Which Wireshark display field matches either IPv4 endpoint?",
+    alternatives: {
+      "ip.src": "Matches only packets sent by that IP.",
+      "ip.dst": "Matches only packets sent to that IP.",
+      "eth.src": "Matches an Ethernet source MAC.",
+    },
     a: "ip.addr",
     wrong: ["ip.src", "ip.dst", "eth.src"],
     why: "ip.addr matches source or destination. ip.src selects only the sender.",
@@ -731,6 +1116,11 @@ const bank = [
   {
     o: "1.1",
     q: "Which layer carries raw bits as light pulses or electrical signals?",
+    alternatives: {
+      "Data link": "Organizes bits into frames.",
+      Network: "Handles logical addressing and routing.",
+      Transport: "Handles end-to-end transport.",
+    },
     a: "Physical",
     wrong: ["Data link", "Network", "Transport"],
     why: "The physical layer handles signaling and media. Frames belong to the data link layer.",
@@ -740,6 +1130,11 @@ const bank = [
   {
     o: "1.2",
     q: "A distributed service caches media near viewers. Which technology reduces the distance to the content?",
+    alternatives: {
+      NAS: "Provides shared file storage.",
+      "VPN concentrator": "Terminates VPN tunnels.",
+      "DHCP relay": "Forwards address requests between networks.",
+    },
     a: "CDN",
     wrong: ["NAS", "VPN concentrator", "DHCP relay"],
     why: "Content delivery networks serve cached copies from locations near users.",
@@ -749,6 +1144,11 @@ const bank = [
   {
     o: "1.3",
     q: "A cloud tenant needs a logically isolated virtual network with subnets and routes. Which resource fits?",
+    alternatives: {
+      "SaaS mailbox": "Provides a hosted email application.",
+      "Object bucket": "Stores objects without defining routes.",
+      "DNS record": "Maps names to resource data.",
+    },
     a: "VPC",
     wrong: ["SaaS mailbox", "Object bucket", "DNS record"],
     why: "A virtual private cloud provides a network boundary inside a cloud provider.",
@@ -758,6 +1158,11 @@ const bank = [
   {
     o: "1.4",
     q: "A video source sends one stream to a group of subscribed receivers. Which delivery type fits?",
+    alternatives: {
+      Unicast: "Addresses one destination individually.",
+      Anycast: "Routes traffic to one preferred member of a group.",
+      Broadcast: "Reaches all hosts in the broadcast domain.",
+    },
     a: "Multicast",
     wrong: ["Unicast", "Anycast", "Broadcast"],
     why: "Multicast addresses a group. Broadcast reaches every host in a broadcast domain.",
@@ -776,6 +1181,11 @@ const bank = [
   {
     o: "1.5",
     q: "A fiber patch cord has two small connectors with latches. Which common connector is smaller than SC?",
+    alternatives: {
+      "F-type": "A threaded coaxial connector.",
+      BNC: "A bayonet-style coaxial connector.",
+      RJ45: "Commonly used for twisted-pair Ethernet.",
+    },
     a: "LC",
     wrong: ["F-type", "BNC", "RJ45"],
     why: "LC uses a small ferrule and latch, useful on dense fiber panels.",
@@ -785,6 +1195,11 @@ const bank = [
   {
     o: "1.6",
     q: "A campus combines its distribution and core functions into one tier. What design fits?",
+    alternatives: {
+      "Three-tier core": "Keeps the core and distribution layers separate.",
+      Bus: "Describes a shared backbone.",
+      "Full mesh": "Describes direct connections between every pair.",
+    },
     a: "Collapsed core",
     wrong: ["Three-tier core", "Bus", "Full mesh"],
     why: "A collapsed core combines two roles above the access layer.",
@@ -794,6 +1209,11 @@ const bank = [
   {
     o: "1.8",
     q: "Which approach stores repeatable network configurations in version-controlled templates?",
+    alternatives: {
+      "Manual provisioning": "Relies on people applying changes individually.",
+      "Packet switching": "Forwards packets through a network.",
+      "Port aggregation": "Bundles multiple physical links.",
+    },
     a: "Infrastructure as code",
     wrong: ["Manual provisioning", "Packet switching", "Port aggregation"],
     why: "IaC makes changes reviewable and helps detect differences from the intended configuration.",
@@ -803,6 +1223,11 @@ const bank = [
   {
     o: "1.8",
     q: "Which technology centrally steers branch traffic over broadband and private WAN links based on application policy?",
+    alternatives: {
+      VXLAN: "Encapsulates Layer 2 segments over IP.",
+      SLAAC: "Lets IPv6 hosts configure their addresses.",
+      STP: "Prevents switching loops.",
+    },
     a: "SD-WAN",
     wrong: ["VXLAN", "SLAAC", "STP"],
     why: "SD-WAN can select among different underlying transports by policy.",
@@ -812,6 +1237,12 @@ const bank = [
   {
     o: "1.8",
     q: "Which architecture combines cloud-delivered security services with WAN connectivity?",
+    alternatives: {
+      NAT64: "Translates between IP versions.",
+      "MPLS alone":
+        "Provides label-based forwarding without the complete cloud security service.",
+      "VLAN trunking": "Carries multiple VLANs over a link.",
+    },
     a: "SASE",
     wrong: ["NAT64", "MPLS alone", "VLAN trunking"],
     why: "Secure Access Service Edge combines networking and security functions.",
@@ -821,6 +1252,11 @@ const bank = [
   {
     o: "2.1",
     q: "Which protocol exchanges routes between autonomous systems on the internet?",
+    alternatives: {
+      OSPF: "Routes within an autonomous system.",
+      VRRP: "Provides gateway failover.",
+      LLDP: "Advertises information to directly connected neighbors.",
+    },
     a: "BGP",
     wrong: ["OSPF", "VRRP", "LLDP"],
     why: "Border Gateway Protocol advertises reachability between autonomous systems.",
@@ -830,6 +1266,11 @@ const bank = [
   {
     o: "2.2",
     q: "Which switch setting lets a desk phone use a separate tagged network while its attached PC uses untagged data?",
+    alternatives: {
+      "Port mirror": "Copies traffic to an analyzer.",
+      "Static route": "Specifies a Layer 3 forwarding path.",
+      "Jumbo frame": "Increases the supported frame size.",
+    },
     a: "Voice VLAN",
     wrong: ["Port mirror", "Static route", "Jumbo frame"],
     why: "A voice VLAN separates phone traffic from the normal access VLAN.",
@@ -839,6 +1280,11 @@ const bank = [
   {
     o: "2.3",
     q: "Which Wi-Fi identifier is the network name users typically select?",
+    alternatives: {
+      BSSID: "Identifies a particular basic service set.",
+      "MAC OUI": "Identifies an address block assigned to an organization.",
+      "Channel number": "Selects the radio frequency range.",
+    },
     a: "SSID",
     wrong: ["BSSID", "MAC OUI", "Channel number"],
     why: "Multiple radios can advertise a shared service set identifier.",
@@ -848,6 +1294,11 @@ const bank = [
   {
     o: "2.3",
     q: "Which device manages policies for many lightweight access points centrally?",
+    alternatives: {
+      "Patch panel": "Terminates physical cabling.",
+      "DHCP relay": "Forwards DHCP requests.",
+      "Media converter": "Changes signal media.",
+    },
     a: "Wireless LAN controller",
     wrong: ["Patch panel", "DHCP relay", "Media converter"],
     why: "A controller coordinates settings such as SSIDs and radio policies across APs.",
@@ -857,6 +1308,11 @@ const bank = [
   {
     o: "2.4",
     q: "What distributes rack power to multiple devices from one upstream supply?",
+    alternatives: {
+      IDF: "A distribution point for network cabling.",
+      SFP: "A pluggable transceiver form factor.",
+      KVM: "Shares a keyboard, display and mouse between machines.",
+    },
     a: "PDU",
     wrong: ["IDF", "SFP", "KVM"],
     why: "A power distribution unit provides outlets. Check its load rating before adding gear.",
@@ -866,6 +1322,11 @@ const bank = [
   {
     o: "2.4",
     q: "A floor wiring closet aggregates access cables and connects to the main distribution frame. What is the closet called?",
+    alternatives: {
+      UPS: "Provides backup power.",
+      SAN: "Connects hosts to block storage.",
+      NAS: "Provides network file shares.",
+    },
     a: "IDF",
     wrong: ["UPS", "SAN", "NAS"],
     why: "An intermediate distribution frame connects local runs to the main distribution point.",
@@ -875,6 +1336,11 @@ const bank = [
   {
     o: "3.1",
     q: "A supplier promises 99.9% monthly availability. Which document defines that commitment?",
+    alternatives: {
+      IPAM: "Tracks IP address allocations.",
+      "Rack diagram": "Documents physical placement.",
+      "Asset inventory": "Lists owned equipment.",
+    },
     a: "SLA",
     wrong: ["IPAM", "Rack diagram", "Asset inventory"],
     why: "A service level agreement records measurable service commitments.",
@@ -884,6 +1350,11 @@ const bank = [
   {
     o: "3.1",
     q: "A device still works but its vendor no longer provides security fixes. Which lifecycle milestone matters most?",
+    alternatives: {
+      "Initial deployment": "Marks the start of service.",
+      "Acceptance testing": "Checks whether the system meets requirements.",
+      "First inventory": "Records the equipment when first cataloged.",
+    },
     a: "End of support",
     wrong: ["Initial deployment", "Acceptance testing", "First inventory"],
     why: "Unsupported systems can remain exposed to unresolved issues. Plan replacement or isolation.",
@@ -893,6 +1364,11 @@ const bank = [
   {
     o: "3.2",
     q: "You need a copy of frames from a production port sent to an analyzer. Which switch feature fits?",
+    alternatives: {
+      "Link aggregation": "Bundles links to increase capacity or resilience.",
+      "Port security": "Restricts which MAC addresses can use a port.",
+      "Native VLAN": "Maps untagged trunk traffic to a VLAN.",
+    },
     a: "Port mirroring",
     wrong: ["Link aggregation", "Port security", "Native VLAN"],
     why: "Mirroring copies selected traffic to a monitoring port.",
@@ -902,6 +1378,11 @@ const bank = [
   {
     o: "3.2",
     q: "Which central service collects event messages from routers and switches?",
+    alternatives: {
+      "NTP server": "Supplies time synchronization.",
+      "RADIUS proxy": "Forwards access control requests.",
+      "DHCP server": "Assigns network settings.",
+    },
     a: "Syslog collector",
     wrong: ["NTP server", "RADIUS proxy", "DHCP server"],
     why: "A syslog collector consolidates event records for review.",
@@ -911,6 +1392,11 @@ const bank = [
   {
     o: "3.4",
     q: "Which IPv6 mechanism lets a host form its own address from a prefix advertised by a router?",
+    alternatives: {
+      DHCPv4: "Assigns IPv4 configuration.",
+      PAT: "Translates ports across address boundaries.",
+      ARP: "Resolves IPv4 neighbors.",
+    },
     a: "SLAAC",
     wrong: ["DHCPv4", "PAT", "ARP"],
     why: "Stateless address autoconfiguration uses router advertisements and a locally formed interface identifier.",
@@ -929,6 +1415,11 @@ const bank = [
   {
     o: "3.4",
     q: "Which protocol adds cryptographic security to network time synchronization over NTP?",
+    alternatives: {
+      SFTP: "Transfers files over SSH.",
+      SNMP: "Monitors and manages devices.",
+      SSH: "Provides encrypted remote access.",
+    },
     a: "NTS",
     wrong: ["SFTP", "SNMP", "SSH"],
     why: "Network Time Security authenticates time exchanges.",
@@ -938,6 +1429,13 @@ const bank = [
   {
     o: "3.4",
     q: "A printer should always receive the same address from DHCP. Which setting maps a client identifier to an address?",
+    alternatives: {
+      "Exclusion alone":
+        "Keeps the address out of general allocation without assigning it to the printer.",
+      "Short lease":
+        "Requires more frequent renewals without ensuring the same address.",
+      Relay: "Forwards requests to a server across subnets.",
+    },
     a: "Reservation",
     wrong: ["Exclusion alone", "Short lease", "Relay"],
     why: "A reservation assigns a specific address to the client. An exclusion only removes addresses from general allocation.",
@@ -947,6 +1445,11 @@ const bank = [
   {
     o: "4.1",
     q: "Which data security standard specifically addresses payment card account data?",
+    alternatives: {
+      "802.1Q": "Defines VLAN tagging.",
+      SLA: "Defines service commitments between parties.",
+      NTP: "Synchronizes clocks.",
+    },
     a: "PCI DSS",
     wrong: ["802.1Q", "SLA", "NTP"],
     why: "PCI DSS defines controls for organizations handling payment card data.",
@@ -956,6 +1459,11 @@ const bank = [
   {
     o: "4.1",
     q: "Which term describes a requirement to store records within a particular geographic region?",
+    alternatives: {
+      "Packet loss": "Measures packets that fail to arrive.",
+      "Least privilege": "Restricts permissions to required tasks.",
+      "Single sign-on": "Reuses authentication across services.",
+    },
     a: "Data residency",
     wrong: ["Packet loss", "Least privilege", "Single sign-on"],
     why: "Residency rules concern the geographic location of stored data.",
@@ -965,6 +1473,11 @@ const bank = [
   {
     o: "4.1",
     q: "A user signs in once and accesses several trusted applications. What is this called?",
+    alternatives: {
+      MFA: "Requires distinct authentication factors.",
+      NAT: "Translates network addresses.",
+      PKI: "Provides a framework for certificates and keys.",
+    },
     a: "SSO",
     wrong: ["MFA", "NAT", "PKI"],
     why: "Single sign-on lets applications rely on an existing authentication session.",
@@ -974,6 +1487,13 @@ const bank = [
   {
     o: "4.1",
     q: "A warehouse has cameras and sensors with limited update support. What limits their access to office systems?",
+    alternatives: {
+      "Same unrestricted subnet":
+        "Leaves direct access to office systems open.",
+      "Longer DHCP leases":
+        "Changes renewal timing without restricting connections.",
+      "More DNS aliases": "Adds names without limiting traffic.",
+    },
     a: "Separate IoT segment with access policy",
     wrong: [
       "Same unrestricted subnet",
@@ -987,6 +1507,12 @@ const bank = [
   {
     o: "4.3",
     q: "A company wants a dedicated way to administer switches without exposing management interfaces to regular user VLANs. Which design fits?",
+    alternatives: {
+      "Shared guest network":
+        "Gives untrusted visitors a path toward management interfaces.",
+      "Public management address": "Can expose administration to the internet.",
+      "Open wireless access": "Allows untrusted devices to join.",
+    },
     a: "Restricted management network",
     wrong: [
       "Shared guest network",
@@ -1000,6 +1526,11 @@ const bank = [
   {
     o: "4.3",
     q: "Which service should replace Telnet for remote switch administration?",
+    alternatives: {
+      TFTP: "Transfers files without an interactive shell.",
+      FTP: "Transfers files and normally uses plaintext credentials.",
+      HTTP: "Plain HTTP provides no encryption or SSH shell.",
+    },
     a: "SSH",
     wrong: ["TFTP", "FTP", "HTTP"],
     why: "SSH encrypts the session. Telnet normally carries data in clear text.",
@@ -1009,6 +1540,11 @@ const bank = [
   {
     o: "5.2",
     q: "An interface reads administratively down. What should you check before replacing cabling?",
+    alternatives: {
+      "DNS TTL": "Controls how long DNS records remain cached.",
+      "Default route": "Controls forwarding to remote destinations.",
+      "DHCP options": "Provide client settings after a link comes up.",
+    },
     a: "Whether the port is disabled in configuration",
     wrong: ["DNS TTL", "Default route", "DHCP options"],
     why: "An administrative shutdown disables forwarding regardless of cable condition.",
@@ -1018,6 +1554,13 @@ const bank = [
   {
     o: "5.2",
     q: "A copper run passes beside a large motor. Corruption spikes whenever it starts. What is the likely cause?",
+    alternatives: {
+      "Low DNS TTL":
+        "Changes lookup frequency without explaining frame corruption.",
+      "Gateway mismatch":
+        "Can break off-subnet connectivity regardless of the motor.",
+      "Expired lease": "Affects IP configuration rather than electrical noise.",
+    },
     a: "Electromagnetic interference",
     wrong: ["Low DNS TTL", "Gateway mismatch", "Expired lease"],
     why: "Motor operation can couple electrical noise into nearby copper.",
@@ -1027,6 +1570,11 @@ const bank = [
   {
     o: "5.2",
     q: "A received optical signal falls below the transceiver threshold as distance increases. Which term describes this loss?",
+    alternatives: {
+      Jitter: "Measures variation in packet delay.",
+      Contention: "Describes devices competing for network access.",
+      Encapsulation: "Wraps data with protocol headers.",
+    },
     a: "Attenuation",
     wrong: ["Jitter", "Contention", "Encapsulation"],
     why: "Attenuation reduces signal strength along the medium.",
@@ -1036,6 +1584,14 @@ const bank = [
   {
     o: "5.3",
     q: "Two devices are manually configured with 192.0.2.20 on one VLAN. Both report intermittent access. Which fault fits?",
+    alternatives: {
+      "Exhausted DNS cache":
+        "A DNS cache does not determine which device owns an IP.",
+      "Long cable":
+        "Signal degradation would not explain the identical static addresses.",
+      "Missing NTP":
+        "Clock synchronization cannot resolve duplicate addresses.",
+    },
     a: "Duplicate IP",
     wrong: ["Exhausted DNS cache", "Long cable", "Missing NTP"],
     why: "Neighbors can associate the same address with competing MAC addresses.",
@@ -1045,6 +1601,12 @@ const bank = [
   {
     o: "5.4",
     q: "A user loses Wi-Fi in one stairwell. A survey shows signal strength dropping sharply there. What needs improvement?",
+    alternatives: {
+      "DNS caching": "Changes how names are resolved.",
+      "DHCP lease time": "Changes when a client renews its address.",
+      "Default route":
+        "Controls forwarding after the wireless link is established.",
+    },
     a: "Coverage",
     wrong: ["DNS caching", "DHCP lease time", "Default route"],
     why: "The location-specific signal drop indicates a coverage gap.",
@@ -1054,6 +1616,11 @@ const bank = [
   {
     o: "5.5",
     q: "Which command displays a Windows host's IPv4 neighbor cache?",
+    alternatives: {
+      "ipconfig /flushdns": "Clears cached DNS answers.",
+      nslookup: "Queries DNS records.",
+      tracert: "Traces the path to a destination.",
+    },
     a: "arp -a",
     wrong: ["ipconfig /flushdns", "nslookup", "tracert"],
     why: "The ARP cache maps nearby IPv4 addresses to MAC addresses.",
@@ -1063,6 +1630,11 @@ const bank = [
   {
     o: "5.5",
     q: "Which tool identifies channel usage and received signal levels in a Wi-Fi survey?",
+    alternatives: {
+      "Cable crimper": "Attaches connectors to conductors.",
+      OTDR: "Locates faults on optical fiber.",
+      Toner: "Helps trace a cable.",
+    },
     a: "Wi-Fi analyzer",
     wrong: ["Cable crimper", "OTDR", "Toner"],
     why: "A Wi-Fi analyzer shows nearby wireless networks, channels and signal levels.",
@@ -1072,6 +1644,14 @@ const bank = [
   {
     o: "1.1",
     q: "A router forwards a packet across Ethernet segments without NAT. What changes at the next hop?",
+    alternatives: {
+      "Original source IP":
+        "The original source address stays intact without translation.",
+      "TCP destination port":
+        "Normal routing preserves the destination service port.",
+      "Application payload":
+        "Routing passes the application data through unchanged.",
+    },
     a: "Ethernet source and destination",
     wrong: [
       "Original source IP",
@@ -1085,6 +1665,11 @@ const bank = [
   {
     o: "1.4",
     q: "A firewall allows UDP 53 only. Small DNS replies work. A large reply sets TC and the retry fails. Which rule is missing?",
+    alternatives: {
+      "Allow TCP 80": "Opens HTTP traffic.",
+      "Allow UDP 123": "Opens typical NTP traffic.",
+      "Allow TCP 25": "Opens SMTP traffic.",
+    },
     a: "Allow DNS over TCP 53",
     wrong: ["Allow TCP 80", "Allow UDP 123", "Allow TCP 25"],
     why: "The truncation flag can trigger a TCP retry to port 53.",
@@ -1103,6 +1688,11 @@ const bank = [
   {
     o: "1.7",
     q: "192.0.2.63/27 cannot be assigned to a workstation. Why?",
+    alternatives: {
+      "Network address": "The network address is the first address, .32.",
+      Loopback: "IPv4 loopback addresses start with 127.",
+      Multicast: "IPv4 multicast addresses start with 224 through 239.",
+    },
     a: "Directed broadcast",
     wrong: ["Network address", "Loopback", "Multicast"],
     why: "The block runs from .32 to .63. Its last address is the broadcast.",
@@ -1112,6 +1702,12 @@ const bank = [
   {
     o: "1.8",
     q: "An overlay adds headers to full-size frames. Small packets work but large encapsulated packets exceed the underlay limit. Which parameter needs review?",
+    alternatives: {
+      "DNS TTL": "Controls cache lifetime rather than frame size.",
+      "VLAN count":
+        "The number of VLANs does not determine the maximum packet size.",
+      "NTP offset": "Measures a clock difference.",
+    },
     a: "Path MTU",
     wrong: ["DNS TTL", "VLAN count", "NTP offset"],
     why: "The outer headers need room. Account for encapsulation along the entire path.",
@@ -1121,6 +1717,12 @@ const bank = [
   {
     o: "1.3",
     q: "A company keeps an on-site private cloud and integrates it with a public provider for peak periods. Which model fits?",
+    alternatives: {
+      "Private only": "Leaves out the public provider used for peaks.",
+      "Public only": "Leaves out the on-site private environment.",
+      "Community only":
+        "Describes shared infrastructure for organizations with common needs.",
+    },
     a: "Hybrid cloud",
     wrong: ["Private only", "Public only", "Community only"],
     why: "Hybrid designs connect distinct cloud environments.",
@@ -1130,6 +1732,13 @@ const bank = [
   {
     o: "1.2",
     q: "Several physical web servers share a VIP. One returns HTTP 500 while accepting TCP connections. What would remove it from rotation most reliably?",
+    alternatives: {
+      "Ping its gateway": "Checks the gateway rather than the web service.",
+      "Test TCP handshake alone":
+        "The server still accepts TCP connections despite HTTP errors.",
+      "Check interface speed":
+        "Reports link capacity without testing application health.",
+    },
     a: "Check expected HTTP response",
     wrong: [
       "Ping its gateway",
@@ -1152,6 +1761,11 @@ const bank = [
   {
     o: "2.2",
     q: "A trunk passes tagged frames, but untagged traffic enters VLAN 7 on one end and 9 on the other. Check which setting?",
+    alternatives: {
+      "Port speed": "A speed issue would also affect tagged frames.",
+      "OSPF cost": "Changes route selection at Layer 3.",
+      "DNS suffix": "Affects hostname resolution.",
+    },
     a: "Native VLAN",
     wrong: ["Port speed", "OSPF cost", "DNS suffix"],
     why: "The native VLAN classifies untagged traffic on a typical 802.1Q trunk. Match both ends.",
@@ -1161,6 +1775,12 @@ const bank = [
   {
     o: "2.3",
     q: "Every AP shows strong signal but adjacent cells share one busy channel. Which change reduces contention?",
+    alternatives: {
+      "Raise power everywhere": "Can expand the area where radios compete.",
+      "Increase channel width everywhere":
+        "Uses more spectrum per cell and can increase overlap.",
+      "Hide the SSID": "The radio still uses the same airtime.",
+    },
     a: "Reuse channels farther apart",
     wrong: [
       "Raise power everywhere",
@@ -1183,6 +1803,13 @@ const bank = [
   {
     o: "2.2",
     q: "Four 1 Gbps ports form a bundle with per-flow hashing. One TCP flow tops out near 1 Gbps. Why?",
+    alternatives: {
+      "All ports are down": "The observed throughput proves a working link.",
+      "The trunk is untagged":
+        "Tagging does not determine how flows are hashed.",
+      "DNS is slow":
+        "DNS lookup time cannot explain a sustained per-flow ceiling.",
+    },
     a: "One flow maps to one member",
     wrong: ["All ports are down", "The trunk is untagged", "DNS is slow"],
     why: "Aggregation distributes different flows. One conversation can stay on one physical link.",
@@ -1192,6 +1819,11 @@ const bank = [
   {
     o: "2.1",
     q: "A branch has a single way out and needs to reach any unknown IPv4 destination. Which static prefix fits?",
+    alternatives: {
+      "0.0.0.0/32": "Matches just one address because all 32 bits are fixed.",
+      "127.0.0.0/8": "Matches only loopback space.",
+      "224.0.0.0/4": "Matches only multicast space.",
+    },
     a: "0.0.0.0/0",
     wrong: ["0.0.0.0/32", "127.0.0.0/8", "224.0.0.0/4"],
     why: "A zero-length prefix matches any destination when no longer route matches.",
@@ -1219,6 +1851,12 @@ const bank = [
   {
     o: "3.4",
     q: "A local DHCP server works. Clients behind a router never reach it by broadcast. What should the router provide?",
+    alternatives: {
+      "DNS forwarding": "Relays DNS queries instead of DHCP requests.",
+      "NTP peer": "Exchanges time information.",
+      "Port mirroring":
+        "Copies traffic for observation without relaying DHCP requests.",
+    },
     a: "DHCP relay",
     wrong: ["DNS forwarding", "NTP peer", "Port mirroring"],
     why: "A relay forwards client requests across the routing boundary to a configured server.",
@@ -1228,6 +1866,13 @@ const bank = [
   {
     o: "3.4",
     q: "A client still uses the old A record 5 minutes after an update. Its cache shows 300 seconds remaining. What explains this?",
+    alternatives: {
+      "DHCP exhaustion":
+        "Prevents new leases without changing DNS cache expiry.",
+      "STP blocking":
+        "Can block a forwarding path but cannot assign a cache lifetime.",
+      "PoE limit": "Affects power delivery to devices.",
+    },
     a: "Unexpired TTL",
     wrong: ["DHCP exhaustion", "STP blocking", "PoE limit"],
     why: "Resolvers may serve a cached record until its time to live expires.",
@@ -1237,6 +1882,11 @@ const bank = [
   {
     o: "3.1",
     q: "A firmware upgrade broke routing. You have the approved previous image and config. Which plan gives the restoration sequence?",
+    alternatives: {
+      "Physical diagram": "Shows physical connections without rollback steps.",
+      "Purchase order": "Records procurement details.",
+      "Uptime report": "Reports availability over time.",
+    },
     a: "Backout plan",
     wrong: ["Physical diagram", "Purchase order", "Uptime report"],
     why: "The change record should describe restoration and tests of the previous state.",
@@ -1246,6 +1896,12 @@ const bank = [
   {
     o: "3.5",
     q: "A branch must connect its entire LAN to headquarters through an encrypted public link without individual clients. Which design fits?",
+    alternatives: {
+      "Remote desktop per host":
+        "Provides individual sessions without linking the entire LAN.",
+      "Local console": "Controls one device locally.",
+      "Guest SSID": "Defines wireless access at one location.",
+    },
     a: "Site-to-site VPN",
     wrong: ["Remote desktop per host", "Local console", "Guest SSID"],
     why: "Gateways protect traffic between the two networks.",
@@ -1255,6 +1911,11 @@ const bank = [
   {
     o: "4.1",
     q: "An employee logs in successfully but cannot edit a router. Which AAA function should you check first?",
+    alternatives: {
+      Authentication: "The successful login already confirms identity.",
+      Accounting: "Tracks activity after access decisions.",
+      Availability: "Describes whether a service is reachable.",
+    },
     a: "Authorization",
     wrong: ["Authentication", "Accounting", "Availability"],
     why: "Login established identity. Assigned permissions determine whether edits are allowed.",
@@ -1264,6 +1925,12 @@ const bank = [
   {
     o: "4.3",
     q: "Guest clients need public HTTPS and DNS through one internal resolver. Which rule must precede a blanket deny to internal addresses in a first-match ACL?",
+    alternatives: {
+      "Permit all internal traffic":
+        "Gives guests access to more internal services than intended.",
+      "Deny all guest traffic": "Blocks the resolver and public web access.",
+      "Permit SSH to staff": "Exposes staff systems without permitting DNS.",
+    },
     a: "Permit DNS to that resolver",
     wrong: [
       "Permit all internal traffic",
@@ -1277,6 +1944,13 @@ const bank = [
   {
     o: "4.2",
     q: "A nearby AP copies the corporate SSID and presents an unexpected sign-in page. Which threat best fits?",
+    alternatives: {
+      Tailgating: "Involves unauthorized physical entry.",
+      "DHCP exhaustion":
+        "Prevents clients obtaining leases without creating a duplicate SSID.",
+      "Broadcast storm":
+        "Can overwhelm a LAN without presenting a deceptive login page.",
+    },
     a: "Evil twin",
     wrong: ["Tailgating", "DHCP exhaustion", "Broadcast storm"],
     why: "An evil twin imitates a trusted network. Disconnect and verify with IT.",
@@ -1286,6 +1960,12 @@ const bank = [
   {
     o: "4.1",
     q: "A workstation trusts the issuing CA and the dates are valid. The requested host is absent from the certificate SAN. Why does validation fail?",
+    alternatives: {
+      "Expired certificate": "The dates are valid.",
+      "Unknown issuer": "The client already trusts the CA.",
+      "Wrong VLAN":
+        "A VLAN change cannot add the requested name to the certificate.",
+    },
     a: "Hostname mismatch",
     wrong: ["Expired certificate", "Unknown issuer", "Wrong VLAN"],
     why: "A valid chain alone cannot establish identity for a different host name.",
@@ -1295,6 +1975,11 @@ const bank = [
   {
     o: "4.3",
     q: "A decommissioned printer still has access to a sensitive VLAN through an unused jack. Which immediate change closes that jack?",
+    alternatives: {
+      "Shorten DHCP leases": "A device could renew or use a static address.",
+      "Rename the VLAN": "Changes a label while port access remains.",
+      "Change NTP server": "Changes time synchronization.",
+    },
     a: "Disable its switch port",
     wrong: ["Shorten DHCP leases", "Rename the VLAN", "Change NTP server"],
     why: "An administratively disabled port stops access through that physical connection.",
@@ -1304,6 +1989,11 @@ const bank = [
   {
     o: "5.3",
     q: "A VLAN has 120 active leases in a 120-address pool. Existing clients work. New clients receive no offer. Which issue fits?",
+    alternatives: {
+      "Wrong MX": "Affects mail delivery.",
+      "Expired web certificate": "Affects HTTPS validation.",
+      "Duplex mismatch": "A link problem would not explain a full lease pool.",
+    },
     a: "Scope exhaustion",
     wrong: ["Wrong MX", "Expired web certificate", "Duplex mismatch"],
     why: "No free lease remains. Check stale leases and address capacity before expanding the scope.",
@@ -1313,6 +2003,11 @@ const bank = [
   {
     o: "5.2",
     q: "An optical link is dark. Both modules match, light is present, and transmit connects to transmit. What needs correction?",
+    alternatives: {
+      "IP prefix": "Addressing takes effect after link establishment.",
+      "DNS TTL": "Controls how long names are cached.",
+      "Routing metric": "Influences route selection once links are working.",
+    },
     a: "Fiber polarity",
     wrong: ["IP prefix", "DNS TTL", "Routing metric"],
     why: "Each transmitter must feed the other end's receiver.",
@@ -1322,6 +2017,13 @@ const bank = [
   {
     o: "5.4",
     q: "One intermediate traceroute hop ignores probes. Later hops and the destination respond normally. Which conclusion is justified?",
+    alternatives: {
+      "The link is down":
+        "Responses from later hops demonstrate a working path.",
+      "All packets are lost there":
+        "Later probes reached devices beyond that hop.",
+      "The destination is unreachable": "The destination itself responded.",
+    },
     a: "That hop may limit probe replies",
     wrong: [
       "The link is down",
@@ -1335,6 +2037,11 @@ const bank = [
   {
     o: "5.5",
     q: "The name resolves correctly but a web connection fails. Which Windows command tests the specific HTTPS TCP port?",
+    alternatives: {
+      "ipconfig /all": "Shows local network settings.",
+      "arp -a": "Lists local IPv4 neighbors.",
+      "nslookup web.test": "Repeats the already successful name lookup.",
+    },
     a: "Test-NetConnection web.test -Port 443",
     wrong: ["ipconfig /all", "arp -a", "nslookup web.test"],
     why: "A TCP port test checks the handshake. It cannot verify the full web application.",
@@ -1344,6 +2051,11 @@ const bank = [
   {
     o: "5.1",
     q: "Users report a fix worked locally. Remote access was also affected. What should happen before closing?",
+    alternatives: {
+      "Close on the first report": "Leaves the remote path unverified.",
+      "Delete the incident record": "Erases useful evidence.",
+      "Replace the firewall": "No evidence points to a failed firewall.",
+    },
     a: "Verify remote access too",
     wrong: [
       "Close on the first report",
@@ -1357,6 +2069,11 @@ const bank = [
   {
     o: "5.3",
     q: "A host at 192.0.2.70/26 uses 192.0.2.1 as its gateway. No special routes exist. Which address is a valid on-link replacement if assigned to the router?",
+    alternatives: {
+      "192.0.2.64": "The subnet identifier for this /26.",
+      "192.0.2.127": "The broadcast address for this /26.",
+      "192.0.2.129": "A host in the next subnet starting at .128.",
+    },
     a: "192.0.2.65",
     wrong: ["192.0.2.64", "192.0.2.127", "192.0.2.129"],
     why: "This subnet spans .64 to .127. Only .65 falls within its usable range.",
@@ -1366,6 +2083,11 @@ const bank = [
   {
     o: "5.5",
     q: "A client capture shows DISCOVER leaving repeatedly. You need to see whether it reaches the server. Where should you compare captures?",
+    alternatives: {
+      "Only the client again": "Repeats the observation at the sending end.",
+      "Unrelated guest AP": "Cannot show what arrived at the DHCP server.",
+      "Offline backup drive": "Contains no live packet traffic.",
+    },
     a: "Server-facing interface",
     wrong: [
       "Only the client again",
@@ -1388,6 +2110,11 @@ const bank = [
   {
     o: "1.4",
     q: "Three sites advertise the same service IP. Routing delivers each request to one preferred site. Which delivery model fits?",
+    alternatives: {
+      Broadcast: "Sends to every host in a broadcast domain.",
+      Multicast: "Delivers to group subscribers.",
+      Flooding: "Replicates frames out multiple switch ports.",
+    },
     a: "Anycast",
     wrong: ["Broadcast", "Multicast", "Flooding"],
     why: "Anycast uses routing to select one of several destinations sharing an address.",
@@ -1397,6 +2124,12 @@ const bank = [
   {
     o: "1.5",
     q: "Two switches use compatible single-mode fiber. One optic is 10GBASE-LR and the other is 1000BASE-LX. What must change first?",
+    alternatives: {
+      "Replace the fiber with copper":
+        "Copper cannot directly connect those optical modules.",
+      "Enable DHCP": "Address assignment depends on a working link.",
+      "Increase MTU": "Frame size cannot reconcile different signaling rates.",
+    },
     a: "Match optical standards and speeds",
     wrong: ["Replace the fiber with copper", "Enable DHCP", "Increase MTU"],
     why: "The optics use different line rates. Compatible fiber alone cannot establish the link.",
@@ -1406,6 +2139,11 @@ const bank = [
   {
     o: "1.8",
     q: "A live router differs from the approved template after a manual change. What has occurred?",
+    alternatives: {
+      "Route convergence": "Describes routers agreeing on updated paths.",
+      "Address exhaustion": "Means a pool has no available addresses.",
+      "Load balancing": "Distributes traffic among paths or servers.",
+    },
     a: "Configuration drift",
     wrong: ["Route convergence", "Address exhaustion", "Load balancing"],
     why: "Drift is a difference between deployed state and intended configuration.",
@@ -1415,6 +2153,11 @@ const bank = [
   {
     o: "1.3",
     q: "A private cloud subnet needs outbound IPv4 internet access through a shared public IP. Which managed component translates the source addresses?",
+    alternatives: {
+      "Private DNS zone": "Resolves internal names.",
+      "Load balancer": "Distributes incoming connections among backends.",
+      "Object store": "Holds data objects.",
+    },
     a: "NAT gateway",
     wrong: ["Private DNS zone", "Load balancer", "Object store"],
     why: "Outbound NAT translates private addresses and tracks return traffic.",
@@ -1433,6 +2176,14 @@ const bank = [
   {
     o: "2.3",
     q: "An office doubles channel width from 40 to 80 MHz in a crowded band. What tradeoff follows?",
+    alternatives: {
+      "More nonoverlapping channels":
+        "Wider channels leave fewer independent frequency blocks.",
+      "Twice the coverage radius":
+        "Channel width alone cannot double coverage distance.",
+      "No need for channel planning":
+        "Wider channels still need careful frequency reuse.",
+    },
     a: "Fewer nonoverlapping channels",
     wrong: [
       "More nonoverlapping channels",
@@ -1455,6 +2206,12 @@ const bank = [
   {
     o: "2.2",
     q: "A switch has two equal priority candidates for STP root in one VLAN. What breaks the tie?",
+    alternatives: {
+      "Higher interface speed": "Affects path cost rather than bridge ID.",
+      "Higher port count": "The number of ports is absent from the bridge ID.",
+      "Lower IP address":
+        "STP elects roots at Layer 2 without comparing IP addresses.",
+    },
     a: "Lower bridge MAC",
     wrong: ["Higher interface speed", "Higher port count", "Lower IP address"],
     why: "With equal effective bridge priority, the lower MAC gives the lower bridge ID.",
@@ -1464,6 +2221,12 @@ const bank = [
   {
     o: "2.1",
     q: "A gateway translates private addresses one-to-one. A requirement now calls for 40 hosts to share one public IP simultaneously. Which feature is needed?",
+    alternatives: {
+      "Static one-to-one NAT":
+        "Requires a distinct public address for each simultaneous private mapping.",
+      FHRP: "Provides gateway redundancy.",
+      OSPF: "Exchanges routes within a network.",
+    },
     a: "PAT",
     wrong: ["Static one-to-one NAT", "FHRP", "OSPF"],
     why: "Port translation separates simultaneous sessions using the same public address.",
@@ -1473,6 +2236,12 @@ const bank = [
   {
     o: "3.4",
     q: "An application works by name on all clients except one. DNS replies correctly but the local resolver uses an old static entry. Which file should you inspect?",
+    alternatives: {
+      "Switch startup configuration":
+        "Stores switch settings rather than local name overrides.",
+      "DHCP database": "Stores leases and client configuration.",
+      "Syslog archive": "Records past events without controlling resolution.",
+    },
     a: "Hosts file",
     wrong: ["Switch startup configuration", "DHCP database", "Syslog archive"],
     why: "Local hosts entries can override DNS on typical client systems.",
@@ -1482,6 +2251,11 @@ const bank = [
   {
     o: "3.4",
     q: "An alias must follow a canonical web host as its IP changes. Which record should the alias use?",
+    alternatives: {
+      PTR: "Maps a reverse lookup name back to a hostname.",
+      AAAA: "Stores an IPv6 address that would need separate updates.",
+      MX: "Names a mail exchanger.",
+    },
     a: "CNAME",
     wrong: ["PTR", "AAAA", "MX"],
     why: "A CNAME points at the canonical name, whose address record can change independently.",
@@ -1500,6 +2274,12 @@ const bank = [
   {
     o: "3.2",
     q: "A monitoring system needs immediate unsolicited interface alerts from an SNMP agent. Polling runs hourly. What can the agent send?",
+    alternatives: {
+      "GET request":
+        "A manager sends this to request information from an agent.",
+      "DNS reply": "Returns name resolution data.",
+      "NTP query": "Requests time information.",
+    },
     a: "Trap",
     wrong: ["GET request", "DNS reply", "NTP query"],
     why: "A trap reports an event without waiting for the next poll.",
@@ -1509,6 +2289,13 @@ const bank = [
   {
     o: "4.1",
     q: "Finance staff change jobs often. Permissions should follow their job duties as a group. Which approach fits?",
+    alternatives: {
+      "Shared password": "Removes individual accountability.",
+      "Individual static grants":
+        "Requires updating separate grants for every job change.",
+      "Network address translation":
+        "Rewrites IP addresses without managing user permissions.",
+    },
     a: "Role-based access control",
     wrong: [
       "Shared password",
@@ -1522,6 +2309,14 @@ const bank = [
   {
     o: "4.3",
     q: "A device fails posture checks but needs access to the update server. Which placement fits?",
+    alternatives: {
+      "Production staff VLAN":
+        "Gives the device production access before it passes checks.",
+      "Unrestricted management LAN":
+        "Exposes administrative systems to a noncompliant device.",
+      "Disconnected port with no path":
+        "Prevents the device reaching the required update server.",
+    },
     a: "Restricted remediation VLAN",
     wrong: [
       "Production staff VLAN",
@@ -1535,6 +2330,11 @@ const bank = [
   {
     o: "4.1",
     q: "A stolen powered-off laptop contains confidential records. Which control best protects the stored files?",
+    alternatives: {
+      "TLS for web traffic": "Protects web data during transit.",
+      "VPN tunnel": "Protects traffic while it travels through the tunnel.",
+      DNSSEC: "Authenticates signed DNS data.",
+    },
     a: "Full-disk encryption",
     wrong: ["TLS for web traffic", "VPN tunnel", "DNSSEC"],
     why: "Encryption at rest protects stored data when the decryption key remains inaccessible.",
@@ -1544,6 +2344,13 @@ const bank = [
   {
     o: "4.3",
     q: "A router still exposes an unused plaintext management service. Which change directly reduces exposure?",
+    alternatives: {
+      "Change its DNS name": "The listener remains reachable by IP.",
+      "Increase logging only":
+        "Records activity while leaving the service available.",
+      "Move to a larger subnet":
+        "Changes address capacity without closing the listener.",
+    },
     a: "Disable the unused service",
     wrong: [
       "Change its DNS name",
@@ -1557,6 +2364,13 @@ const bank = [
   {
     o: "5.3",
     q: "A client enters the guest subnet after moving desks. Its MAC appears on an access port in VLAN 90. Staff use VLAN 10. What should you verify?",
+    alternatives: {
+      "Optical attenuation":
+        "Signal loss cannot explain membership in VLAN 90.",
+      "WAN route metric": "Affects routed paths beyond the local access port.",
+      "DNSSEC chain":
+        "Validates DNS records after network access is established.",
+    },
     a: "Access VLAN assignment",
     wrong: ["Optical attenuation", "WAN route metric", "DNSSEC chain"],
     why: "The port assigns untagged client traffic to VLAN 90. Verify the intended role before changing it.",
@@ -1566,6 +2380,11 @@ const bank = [
   {
     o: "5.2",
     q: "A new camera needs 22 W. The switch offers 15.4 W per port and has ample total capacity. What limits power?",
+    alternatives: {
+      "Overall budget": "The switch already has enough total power available.",
+      "DHCP scope": "Addresses are assigned after the camera powers up.",
+      "Native VLAN": "Affects frame classification rather than power capacity.",
+    },
     a: "Per-port PoE standard",
     wrong: ["Overall budget", "DHCP scope", "Native VLAN"],
     why: "A sufficient total budget cannot raise the individual port limit. Check support for 802.3at or better.",
@@ -1584,6 +2403,14 @@ const bank = [
   {
     o: "5.5",
     q: "A wall jack has no label. Which tool pair traces the copper run to its patch panel position?",
+    alternatives: {
+      "Optical meter and laser":
+        "Measures loss on fiber instead of identifying a copper pair.",
+      "Crimper and punchdown tool":
+        "Terminates cables without locating the far end.",
+      "AP and controller":
+        "Manages wireless access instead of identifying a copper run.",
+    },
     a: "Tone generator and probe",
     wrong: [
       "Optical meter and laser",
@@ -1597,6 +2424,13 @@ const bank = [
   {
     o: "5.1",
     q: "An isolated test rules out your original theory. What comes next?",
+    alternatives: {
+      "Implement the rejected fix":
+        "Applies a change the test already ruled out.",
+      "Close the incident": "Leaves the reported problem unresolved.",
+      "Delete the test data":
+        "Removes evidence that narrows the remaining possibilities.",
+    },
     a: "Develop a new theory or escalate",
     wrong: [
       "Implement the rejected fix",

@@ -11,6 +11,8 @@ for (const x of bank) {
   assert(x.a && x.why && sources[x.src], x.q);
   assert.equal(new Set([...x.wrong, x.a]).size, x.wrong.length + 1, x.q);
   assert([0, 3].includes(x.wrong.length));
+  for (const choice of x.wrong)
+    assert(x.alternatives?.[choice]?.trim(), x.q + " / " + choice);
 }
 for (const [index, n] of [6, 5, 5, 3, 6].entries()) {
   const pool = bank.filter((x) => Number(x.o[0]) === index + 1);

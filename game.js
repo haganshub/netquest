@@ -100,7 +100,28 @@ const openFinal = () => cleared() === 5 && !s.retry;
 const domain = (i) => Number(bank[i].o[0]) - 1;
 const reviewLink = (q) =>
   btn("Review " + q.o, "showReview(" + bank.indexOf(q) + ")", "link");
-function showReview(i, practice = false) {
+function compareChoices(q, selected) {
+  if (!q.alternatives) return "";
+  const choices = q.wrong
+    .slice()
+    .sort((a, b) => Number(b === selected) - Number(a === selected));
+  return (
+    "<h3>Why the other choices don’t fit</h3>" +
+    choices
+      .map(
+        (choice) =>
+          "<details " +
+          (choice === selected ? "open" : "") +
+          "><summary>" +
+          safe(choice) +
+          "</summary><p>" +
+          safe(q.alternatives[choice]) +
+          "</p></details>",
+      )
+      .join("")
+  );
+}
+function showReview(i, practice = false, selected = null) {
   if (run?.final && !run.done) return;
   const dialog = document.getElementById("review");
   const q = bank[i],
@@ -151,6 +172,7 @@ function showReview(i, practice = false) {
     "<h3>Why it works</h3><p>" +
     safe(q.why) +
     "</p>" +
+    compareChoices(q, selected) +
     '<hr><h3>More on this topic</h3><small>These links open in a new tab.</small><div class="resources">' +
     external(
       q.lesson,
@@ -541,7 +563,14 @@ function submitAnswer(value) {
   else if (!ok) r.hp--;
   save();
   main.querySelectorAll(".choices button").forEach((b, j) => {
-    b.disabled = true;
+    const choice = r.opts[j];
+    b.disabled = choice === q.a || !q.alternatives;
+    if (!b.disabled) {
+      b.onclick = () => showReview(i, false, choice);
+      b.setAttribute("aria-haspopup", "dialog");
+      b.setAttribute("aria-label", "Why not " + choice + "?");
+      b.insertAdjacentHTML("beforeend", "<br><small>Why not?</small>");
+    }
     b.className = r.opts[j] === q.a ? "good" : r.opts[j] === value ? "bad" : "";
   });
   main.querySelector("form")?.remove();
