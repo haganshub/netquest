@@ -4,7 +4,13 @@
 
 A free browser dungeon crawler for anyone studying for Network+ N10-009. No account, ads or download.
 
+## Study
+
+Open the [study guide](https://haganshub.github.io/netquest/#study) for lessons, tables and examples across the five N10-009 domains. Search for a port, an abbreviation or a topic. Try the subnet and throughput calculators under CIDR and Mbps. Each lesson lists its sources. The chapter checklist stays in this browser and has no effect on scores.
+
 ## How to play
+
+Choose Dungeons from the main menu.
 
 Pick a path through ten rooms. You start with three hearts. Each miss costs a heart unless a blue shield heart takes the hit.
 

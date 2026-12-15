@@ -199,6 +199,11 @@ function showReview(i, practice = false, selected = null, saved = null) {
     safe(note.example) +
     "</p></div>" +
     (selected ? "" : compareChoices(q, null)) +
+    '<details class="field"><summary>Cheat sheet · ' +
+    fieldTitle(q.o) +
+    "</summary>" +
+    quick(q.o) +
+    "</details>" +
     '<hr><h3>Sources</h3><small>Open in a new tab</small><div class="resources">' +
     refs.map(([label, url]) => external(url, label)).join("") +
     "</div>" +
@@ -234,11 +239,13 @@ function view(html, d = 0, boss = false) {
   nav.innerHTML =
     btn(
       '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0 30 8v16l-7 4V12l-7-4-7 4v8l7 4v-9l5 3v12l-5 2L2 24V8z"/></svg>NetQuest',
-      "go(0)",
+      "go(4)",
       "logo",
     ) +
-    ["Dungeons", "Progress", "Settings"]
-      .map((n, i) => btn(n, "go(" + i + ")", page === n ? "active" : ""))
+    ["Menu", "Study", "Dungeons", "Progress", "Settings"]
+      .map((n, i) =>
+        btn(n, "go(" + [4, 3, 0, 1, 2][i] + ")", page === n ? "active" : ""),
+      )
       .join("") +
     '<span class="xp">✦ ' +
     s.xp +
@@ -277,8 +284,8 @@ function go(i) {
   )
     return;
   run = null;
-  page = ["Dungeons", "Progress", "Settings"][i];
-  [home, stats, settings][i]();
+  page = ["Dungeons", "Progress", "Settings", "Study", "Menu"][i];
+  [home, stats, settings, library, titleScreen][i]();
 }
 const elites = [
   "The Fragment",
@@ -1165,4 +1172,5 @@ if (s.active) {
   run.number ??= (s.runs.at(-1)?.number ?? 0) + 1;
   run.started ??= run.end - 1500000;
   ask(run.list[run.answers.length]);
-} else home();
+} else if (location.hash === "#study") go(3);
+else titleScreen();

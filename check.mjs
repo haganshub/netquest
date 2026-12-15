@@ -64,3 +64,22 @@ console.log(Object.keys(terms).length, "review terms checked");
 for (const [i, q] of bank.entries()) {
   assert(reviewTerms(q.q, q.a, studyFor(i, q), q.why).includes("<dt>"), q.q);
 }
+
+const { readings } = runInNewContext(
+  readFileSync(new URL("lessons.js", import.meta.url), "utf8") +
+    ";({readings})",
+);
+assert.deepEqual(
+  Object.keys(readings).sort(),
+  [...new Set(bank.map((q) => q.o))].sort(),
+);
+for (const [o, [refs, principle, table]] of Object.entries(readings)) {
+  assert(principle.length > 80 && refs.length > 0, o);
+  const rows = table.split("\n");
+  assert(
+    rows.length >= 5 &&
+      rows.every((r) => r.split("|").length === rows[0].split("|").length),
+    o,
+  );
+}
+console.log("25 chapter tables matched to question objectives");

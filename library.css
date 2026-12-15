@@ -1,0 +1,266 @@
+.launch {
+  display: grid;
+  grid-template-columns: 1.38fr 1fr;
+  min-height: clamp(460px, 67vh, 705px);
+  border: 1px solid #2c4350;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0c151f;
+}
+.horizon {
+  position: relative;
+  overflow: hidden;
+  background: #090e19;
+}
+.horizon canvas {
+  position: absolute;
+  height: 100%;
+  object-fit: cover;
+}
+.horizon div {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  padding-top: 9%;
+  background: linear-gradient(#060e19ec, transparent 65%);
+}
+.horizon h1 {
+  font-size: clamp(52px, 7vw, 96px);
+  letter-spacing: -0.07em;
+  text-shadow:
+    0 4px 0 #071621,
+    0 0 27px #060d14;
+}
+.horizon span,
+.mode svg,
+.mode b,
+.shelves h3 small,
+.lookup small,
+.reader th:first-child,
+.math strong {
+  color: var(--c);
+}
+.playList {
+  padding: clamp(18px, 3vw, 45px);
+  display: grid;
+  align-content: center;
+  gap: 14px;
+}
+.mode {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  font-size: 21px;
+  background: linear-gradient(100deg, #162431, #0f1a26);
+  border-left: 3px solid var(--c);
+  padding: 17px;
+}
+.mode svg {
+  width: 29px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  flex: none;
+}
+.mode b,
+.lookup b {
+  margin-left: auto;
+}
+.mode small {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+}
+.mode:hover:enabled,
+.mode:focus-visible {
+  transform: translateX(5px);
+  background: #1a2937;
+}
+.m1 {
+  --c: #ffac61;
+}
+.m2 {
+  --c: #7cbfff;
+}
+.m3 {
+  --c: #c79bff;
+}
+.shelves {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.shelves section,
+.field,
+.bench {
+  border: 1px solid var(--line);
+  background: #101b27;
+  padding: 18px;
+  border-radius: 12px;
+  min-width: 0;
+}
+.shelves h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.lookup {
+  width: 100%;
+  display: flex;
+  text-align: left;
+  gap: 12px;
+  padding: 11px 0;
+  align-items: center;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  border-radius: 0;
+}
+#find {
+  width: 100%;
+  padding: 14px;
+}
+.shortcuts {
+  gap: 9px;
+}
+.shortcuts button {
+  padding: 8px 14px;
+}
+.reader {
+  max-width: 855px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.reader p,
+.bench p {
+  margin: 15px 0;
+  color: #c3d0df;
+  line-height: 1.65;
+}
+.sheet {
+  overflow: auto;
+  margin: 16px 0;
+  border: 1px solid #2a3d4e;
+  border-radius: 10px;
+}
+.sheet table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  font-size: 15px;
+  min-width: min(430px, 100%);
+}
+.sheet td,
+.sheet th {
+  padding: 11px 14px;
+  vertical-align: top;
+  min-width: 78px;
+}
+.sheet th {
+  font-weight: 600;
+}
+.sheet tr:nth-child(even) {
+  background: #122131;
+}
+.sheet tr:first-child {
+  background: #1b3242;
+  color: white;
+}
+.field summary {
+  font-weight: 650;
+}
+.citations a {
+  display: block;
+  margin: 10px 0;
+}
+.citations {
+  margin-bottom: 26px;
+}
+.bench label {
+  display: inline-grid;
+  gap: 6px;
+  margin: 0 10px 10px 0;
+  width: min(220px, 100%);
+}
+.bench input {
+  width: 100%;
+  accent-color: var(--mint);
+  padding: 8px;
+  height: 42px;
+}
+.math {
+  padding: 14px;
+  background: #08121c;
+  border-left: 3px solid var(--c);
+}
+.blocks {
+  position: relative;
+  height: 28px;
+  background: repeating-linear-gradient(
+    to right,
+    #243f51 0 calc(100% / var(--count) - 1px),
+    #08121c 0 calc(100% / var(--count))
+  );
+  margin: 10px 0;
+}
+.blocks i {
+  position: absolute;
+  height: 100%;
+  background: var(--mint);
+}
+@media (max-width: 880px) {
+  nav {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 5px 14px;
+    padding: 10px 0;
+  }
+  .logo {
+    margin-right: 0;
+  }
+  .launch {
+    grid-template-columns: 1fr;
+  }
+  .horizon {
+    height: clamp(185px, 42vw, 330px);
+  }
+  .horizon div {
+    padding-top: 4%;
+  }
+  .mode {
+    padding: 11px;
+  }
+  .playList {
+    gap: 10px;
+  }
+}
+@media (max-width: 500px) {
+  .sheet td,
+  .sheet th {
+    padding: 8px;
+    font-size: 13px;
+    min-width: 54px;
+  }
+  .bench,
+  .field {
+    padding: 12px;
+  }
+  nav {
+    gap: 4px 10px;
+  }
+  nav .xp {
+    padding: 4px 8px;
+  }
+  nav button {
+    font-size: 12px;
+  }
+  .shortcuts {
+    gap: 6px;
+  }
+  .shortcuts button {
+    font-size: 14px;
+    padding: 7px 10px;
+  }
+}
