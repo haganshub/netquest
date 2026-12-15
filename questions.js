@@ -2443,7 +2443,7 @@ const bank = [
   },
 ];
 // Numeric exercises use the same grading path as authored questions.
-function drill(o, q, a, why, src = 2) {
+function drill(variant, bits, o, q, a, why, src = 2) {
   bank.push({
     o,
     q,
@@ -2453,6 +2453,8 @@ function drill(o, q, a, why, src = 2) {
     src,
     hard: false,
     generated: true,
+    variant,
+    bits,
   });
 }
 for (let bits = 3; bits <= 7; bits++) {
@@ -2473,6 +2475,8 @@ for (let bits = 3; bits <= 7; bits++) {
       (base + n - 1) +
       ".";
     drill(
+      j,
+      bits,
       "1.7",
       "Enter the network address for " + start + ip + "/" + p + ".",
       start + base,
@@ -2480,6 +2484,8 @@ for (let bits = 3; bits <= 7; bits++) {
       12,
     );
     drill(
+      j,
+      bits,
       "1.7",
       "Enter the broadcast address for " + start + ip + "/" + p + ".",
       start + (base + n - 1),
@@ -2492,6 +2498,8 @@ for (let j = 1; j <= 12; j++) {
   let w = j + 7,
     n = 8 + j;
   drill(
+    j,
+    null,
     "2.4",
     n +
       " devices reserve " +
@@ -2501,6 +2509,8 @@ for (let j = 1; j <= 12; j++) {
     n + " × " + w + " = " + n * w + " W. Subtract that from 480 W.",
   );
   drill(
+    j,
+    null,
     "2.1",
     "You have routes for 10.8.0.0/16 and 10.8." +
       j +
@@ -2514,6 +2524,8 @@ for (let j = 1; j <= 12; j++) {
     12,
   );
   drill(
+    j,
+    null,
     "3.3",
     "An RTO allows " +
       (j + 1) * 15 +
@@ -2524,6 +2536,8 @@ for (let j = 1; j <= 12; j++) {
     "Subtract the target from the actual recovery time.",
   );
   drill(
+    j,
+    null,
     "3.2",
     "An interface sends " +
       j * 15 +
@@ -2532,6 +2546,8 @@ for (let j = 1; j <= 12; j++) {
     "Multiply by 8 bits per byte, then divide by 60 seconds.",
   );
   drill(
+    j,
+    null,
     "5.4",
     "A test sends 200 packets and loses " +
       2 * j +
@@ -2540,6 +2556,8 @@ for (let j = 1; j <= 12; j++) {
     "Divide lost packets by 200 and multiply by 100.",
   );
   drill(
+    j,
+    null,
     "5.3",
     "A DHCP scope runs from 192.0.2.20 through 192.0.2." +
       (99 + j) +
@@ -2552,91 +2570,3 @@ for (let j = 1; j <= 12; j++) {
       ".",
   );
 }
-const lessons = {
-  1: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/understanding-the-osi-model-n10-009/",
-  2: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/networking-devices-n10-009/",
-  3: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/networking-functions-n10-009/",
-  4: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/designing-the-cloud-n10-009/",
-  5: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/cloud-models-n10-009/",
-  7: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/common-ports-n10-009/",
-  9: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/network-communication-n10-009/",
-  12: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/optical-fiber-n10-009/",
-  13: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/copper-cabling-n10-009/",
-  14: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/network-transceivers-n10-009/",
-  15: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/fiber-connectors-n10-009/",
-  17: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/network-topologies-n10-009/",
-  18: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/network-architectures-n10-009/",
-  20: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/ipv4-addressing-n10-009/",
-  22: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/ipv4-subnet-masks-n10-009/",
-  23: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/calculating-ipv4-subnets-and-hosts-n10-009/",
-  24: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/magic-number-subnetting-n10-009/",
-  26: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/software-defined-networking-n10-009/",
-  27: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/virtual-extensible-lan-n10-009/",
-  28: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/zero-trust-n10-009/",
-  29: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/infrastructure-as-code-n10-009/",
-  30: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/ipv6-addressing-n10-009/",
-  31: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/static-routing-n10-009/",
-  32: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/dynamic-routing-n10-009/",
-  33: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/routing-technologies-n10-009/",
-  34: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/network-address-translation-n10-009/",
-  35: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/vlans-and-trunking-n10-009/",
-  36: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/interface-configurations-n10-009/",
-  37: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/spanning-tree-protocol-n10-009/",
-  38: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/wireless-technologies-n10-009/",
-  39: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/wireless-networking-n10-009-2/",
-  41: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/wireless-encryption-n10-009/",
-  42: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/installing-networks-n10-009/",
-  43: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/power-n10-009/",
-  44: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/environmental-factors-n10-009/",
-  45: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/network-documentation-n10-009/",
-  46: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/life-cycle-management-n10-009/",
-  47: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/configuration-management-n10-009/",
-  48: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/snmp-n10-009/",
-  49: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/logs-and-monitoring-n10-009/",
-  51: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/disaster-recovery-n10-009/",
-  53: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/dhcp-n10-009/",
-  54: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/configuring-dhcp-n10-009/",
-  55: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/ipv6-and-slaac-n10-009/",
-  56: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/an-overview-of-dns-n10-009/",
-  57: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/dns-records-n10-009/",
-  58: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/time-protocols-n10-009/",
-  59: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/vpns-n10-009/",
-  60: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/remote-access-n10-009/",
-  61: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/security-concepts-n10-009/",
-  62: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/authentication-n10-009/",
-  64: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/regulatory-compliance-n10-009/",
-  65: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/segmentation-enforcement-n10-009/",
-  70: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/rogue-services-n10-009/",
-  71: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/social-engineering-n10-009/",
-  73: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/device-security-n10-009/",
-  74: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/security-rules-n10-009/",
-  75: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/network-troubleshooting-methodology-n10-009/",
-  76: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/cable-issues-n10-009/",
-  77: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/interface-issues-n10-009/",
-  78: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/hardware-issues-n10-009/",
-  79: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/switching-issues-n10-009/",
-  80: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/routing-and-ip-issues-n10-009/",
-  81: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/performance-issues-n10-009/",
-  82: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/wireless-issues-n10-009/",
-  83: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/software-tools-n10-009/",
-  84: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/command-line-tools-n10-009/",
-  85: "https://www.professormesser.com/network-plus/n10-009/n10-009-video/hardware-tools-n10-009/",
-};
-const lessonIds = [
-  1, 1, 2, 2, 5, 5, 7, 53, 12, 13, 17, 17, 20, 22, 27, 30, 33, 34, 32, 33, 35,
-  37, 35, 36, 38, 39, 41, 39, 43, 42, 43, 44, 47, 45, 45, 48, 49, 49, 51, 51,
-  51, 53, 57, 57, 58, 60, 60, 59, 62, 62, 61, 62, 56, 70, 70, 71, 71, 74, 73,
-  73, 74, 73, 75, 75, 75, 76, 76, 77, 80, 80, 56, 81, 81, 81, 84, 84, 83, 1, 3,
-  4, 9, 7, 15, 18, 29, 26, 28, 32, 35, 39, 2, 43, 42, 45, 46, 49, 49, 55, 57,
-  58, 54, 64, 64, 62, 65, 73, 73, 77, 76, 76, 80, 82, 84, 85, 1, 7, 17, 23, 27,
-  5, 2, 33, 35, 38, 43, 36, 31, 51, 49, 54, 56, 47, 59, 62, 74, 70, 61, 73, 80,
-  76, 84, 84, 75, 80, 83, 23, 9, 14, 29, 34, 23, 38, 43, 37, 34, 56, 57, 51, 48,
-  62, 74, 61, 73, 79, 78, 81, 85, 75,
-];
-bank.forEach((q, i) => {
-  q.lesson =
-    lessons[
-      lessonIds[i] ??
-        { 1.7: 24, 2.4: 43, 2.1: 33, 3.3: 51, 3.2: 49, 5.4: 81, 5.3: 80 }[q.o]
-    ];
-});

@@ -110,7 +110,7 @@ function compareChoices(q, selected) {
     choices
       .map(
         (choice) =>
-          "<details " +
+          '<details class="alternative" ' +
           (choice === selected ? "open" : "") +
           "><summary>" +
           safe(choice) +
@@ -129,12 +129,8 @@ function showReview(i, practice = false, selected = null) {
     answer = run?.answers.find((x) => x.i === i);
   const value = answer?.value ?? h?.value,
     ok = answer?.ok ?? h?.last;
-  const lesson = q.lesson
-    .split("/")
-    .filter(Boolean)
-    .pop()
-    .replace(/-n10-009(-2)?$/, "")
-    .replaceAll("-", " ");
+  const note = studyFor(i, q);
+  const refs = note.refs.map((id) => studyReferences[id]);
   const external = (url, label) =>
     '<a href="' +
     safe(url) +
@@ -147,6 +143,8 @@ function showReview(i, practice = false, selected = null) {
       : q.src === 14
         ? "Wireshark display filters"
         : "RFC " + sources[q.src].match(/rfc(\d+)/i)?.[1];
+  if (q.src !== 2 && !refs.some(([, url]) => url === sources[q.src]))
+    refs.push([source, sources[q.src]]);
   dialog.style.setProperty("--c", colors[domain(i)]);
   dialog.innerHTML =
     '<aside><div class="tag">Review / ' +
@@ -156,8 +154,20 @@ function showReview(i, practice = false, selected = null) {
     "</div>" +
     btn("Close", "this.closest(&quot;dialog&quot;).close()", "link") +
     '</aside><h2 id="reviewTitle">' +
-    safe(q.q) +
+    safe(note.title) +
     "</h2>" +
+    (selected ? compareChoices(q, selected) : "") +
+    '<p class="concept">' +
+    safe(note.info) +
+    "</p>" +
+    '<div class="example"><h3>In practice</h3><p>' +
+    safe(note.example) +
+    "</p></div>" +
+    "<details><summary>Question and answer · " +
+    (ok ? "Correct" : value === "Unanswered" ? "Unanswered" : "Missed") +
+    "</summary><p>" +
+    safe(q.q) +
+    "</p>" +
     '<div class="response">' +
     (ok
       ? ""
@@ -168,26 +178,10 @@ function showReview(i, practice = false, selected = null) {
     (ok ? "Your answer · Correct" : "Correct answer") +
     '</small><h3 class="good">' +
     safe(q.a) +
-    "</h3></div>" +
-    "<h3>Why it works</h3><p>" +
-    safe(q.why) +
-    "</p>" +
-    compareChoices(q, selected) +
-    '<hr><h3>More on this topic</h3><small>These links open in a new tab.</small><div class="resources">' +
-    external(
-      q.lesson,
-      "Professor Messer · " + lesson.replace(/^./, (c) => c.toUpperCase()),
-    ) +
-    (q.src === 2 ? "" : external(sources[q.src], source)) +
-    (q.o === "1.7"
-      ? external(
-          "https://www.practicalnetworking.net/stand-alone/subnetting-mastery/",
-          "Practical Networking · Subnetting",
-        )
-      : external(
-          "https://www.comptia.org/en-us/certifications/network/",
-          "CompTIA · Exam overview",
-        )) +
+    "</h3></div></details>" +
+    (selected ? "" : compareChoices(q, null)) +
+    '<hr><h3>Sources</h3><small>Open in a new tab</small><div class="resources">' +
+    refs.map(([label, url]) => external(url, label)).join("") +
     "</div>" +
     (practice
       ? btn(

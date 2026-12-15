@@ -560,6 +560,27 @@
         border-radius: 10px;
         margin-bottom: 20px;
       }
+      dialog .example {
+        padding: 12px 15px;
+        border-left: 3px solid var(--c);
+        background: #0a121b;
+        margin-bottom: 16px;
+      }
+      dialog .example p {
+        margin: 4px 0;
+        color: #d1dce7;
+      }
+      dialog summary {
+        color: #c9e7ed;
+      }
+      dialog details[open] summary {
+        color: var(--c);
+        margin-bottom: 8px;
+      }
+      dialog .response p,
+      dialog .response h3 {
+        margin-bottom: 4px;
+      }
       .resources {
         display: grid;
         gap: 10px;
@@ -598,11 +619,17 @@
       <div class="row">
         <a href="guide.html">Study plan</a
         ><a href="diagnostic.html">Diagnostic</a
-        ><a target="_blank" rel="noopener noreferrer" href="https://github.com/haganshub/netquest">GitHub</a>
+        ><a
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://github.com/haganshub/netquest"
+          >GitHub</a
+        >
       </div>
     </footer>
-    <script src="questions.js"></script>
+    <script src="questions.js?v=study1"></script>
     <script src="art.js"></script>
-    <script src="game.js"></script>
+    <script src="study.js"></script>
+    <script src="game.js?v=study1"></script>
   </body>
 </html>
