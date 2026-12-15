@@ -513,7 +513,7 @@ function route() {
       names[d] +
       "</div><h2>" +
       (foe ? "Elite encounter · Pick your first question" : "Pick a path") +
-      '</h2><div class="choices">' +
+      '</h2><div class="choices" data-sound="path">' +
       options
         .slice(0, 2)
         .map((i, k) =>
@@ -598,12 +598,12 @@ function ask(i) {
       safe(q.q) +
       "</h2>" +
       (q.wrong.length
-        ? '<div class="choices">' +
+        ? '<div class="choices" data-sound="answer">' +
           r.opts
             .map((x, j) => btn(safe(x), "submitAnswer(run.opts[" + j + "])"))
             .join("") +
           "</div>"
-        : '<form class="row" onsubmit="submitAnswer(this.elements[0].value);return false"><input aria-label="Your answer" required autocomplete="off" placeholder="Your answer"><button class="primary">Submit</button></form>') +
+        : '<form class="row" data-sound="answer" onsubmit="submitAnswer(this.elements[0].value);return false"><input aria-label="Your answer" required autocomplete="off" placeholder="Your answer"><button class="primary">Submit</button></form>') +
       '<div id="result" aria-live="polite"></div></div>' +
       (r.final ? btn("End attempt", "giveUp()", "link") : "") +
       "</div>",

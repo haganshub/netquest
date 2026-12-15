@@ -227,22 +227,8 @@
       tone(fx, t + 0.06, 98, 0.75, 0.16, "triangle", 73);
       return;
     }
-    if (name === "hover") {
-      air(fx, t, 980, 0.135, 0.075, 3200);
-      name = "focus";
-    }
-    if (clips[name]) {
-      const src = ctx.createBufferSource();
-      src.buffer = clips[name];
-      src.playbackRate.value = name === "focus" ? 0.85 : 1;
-      const level = ctx.createGain();
-      level.gain.value = name === "focus" ? 0.068 : 0.23;
-      src.connect(level);
-      level.connect(fx);
-      src.start();
-      return;
-    }
-    if (name === "focus") return;
+    if (name === "hover") return uiSound("menu", true);
+    if (sample(name, 1, 0.23)) return;
     if (name === "wrong" || name === "loss") {
       for (const f of [146, 154])
         tone(
@@ -278,17 +264,106 @@
     e.target.closest?.(
       "button:enabled,a[href],summary,input:enabled,select:enabled,textarea:enabled,[role=button]",
     );
+  function sample(name, rate, volume) {
+    if (!clips[name]) return false;
+    const source = ctx.createBufferSource(),
+      level = ctx.createGain();
+    source.buffer = clips[name];
+    source.playbackRate.value = rate;
+    level.gain.value = volume;
+    source.connect(level).connect(fx);
+    source.start();
+    return true;
+  }
+  // Each pair holds a hover and a press. Sample, speed, level, then optional
+  // filtered sweep (start Hz, end Hz, seconds) and soft tonal accent (Hz).
+  const voices = {
+    menu: [
+      ["focus", 1, 0.072, 980, 2900, 0.105],
+      ["click", 1, 0.22],
+    ],
+    dungeon: [
+      ["paper", 0.67, 0.077, 420, 1620, 0.24],
+      ["switch", 0.72, 0.19, 1350, 330, 0.25, 110],
+    ],
+    footer: [
+      ["light", 1.35, 0.045],
+      ["plink", 1.25, 0.13],
+    ],
+    path: [
+      ["paper", 1.15, 0.065, 2000, 680, 0.155],
+      ["route", 0.88, 0.15],
+    ],
+    answer: [
+      ["key", 1.25, 0.08],
+      ["key", 0.86, 0.22, 0, 0, 0, 294],
+    ],
+    review: [
+      ["light", 0.8, 0.055, 1450, 3600, 0.12],
+      ["paper", 0.92, 0.14],
+    ],
+    advance: [
+      ["focus", 0.74, 0.08, 780, 1900, 0.13],
+      ["route", 1.16, 0.14, 0, 0, 0, 440],
+    ],
+    settings: [
+      ["key", 0.95, 0.075],
+      ["switch", 1.15, 0.16],
+    ],
+  };
+  const variants = new Map();
+  function uiSound(group, hover = false) {
+    if (!ctx || prefs.muted || !prefs.fx || document.hidden) return;
+    const voice = voices[group][hover ? 0 : 1];
+    const [name, speed, level, low, high, length, note] = voice;
+    // Move to a nearby pitch without repeating the last take.
+    const index =
+      ((variants.get(voice) ?? 1) + 1 + Math.floor(Math.random() * 2)) % 3;
+    variants.set(voice, index);
+    const bend = [0.957, 1, 1.044][index],
+      t = ctx.currentTime;
+    if (!sample(name, speed * bend, level))
+      tone(fx, t, hover ? 700 : 400, 0.07, level * 0.55);
+    if (low) air(fx, t, low * bend, length, hover ? 0.055 : 0.09, high * bend);
+    if (note)
+      tone(
+        fx,
+        t,
+        note,
+        group === "dungeon" ? 0.37 : 0.105,
+        0.092,
+        "sine",
+        note * 0.82,
+      );
+  }
+  function family(el) {
+    if (el.closest("footer")) return "footer";
+    if (el.closest(".card")) return "dungeon";
+    if (
+      el.closest(
+        "dialog,summary,.reviewRow,[aria-haspopup=dialog],#result .link",
+      )
+    )
+      return "review";
+    if (el.closest("#mixer,select")) return "settings";
+    if (el.matches("input")) return "menu";
+    return (
+      el.closest("[data-sound]")?.dataset.sound ||
+      (el.matches(".primary") ? "advance" : "menu")
+    );
+  }
   function hover(e) {
     const el = target(e);
     if (
       !ctx ||
       !el ||
+      el.matches("input:not([type]),input[type=text],textarea") ||
       el.contains(e.relatedTarget) ||
       ctx.currentTime - lastHover < 0.095
     )
       return;
     lastHover = ctx.currentTime;
-    cue("hover");
+    uiSound(family(el), true);
   }
   document.addEventListener("pointerover", (e) => {
     if (e.pointerType === "mouse") hover(e);
@@ -307,20 +382,14 @@
         (el.closest("dialog") && el.closest("form[method=dialog]"))
       )
         return;
-      cue(
-        el.matches("summary,[aria-haspopup=dialog],#soundButton")
-          ? "open"
-          : el.matches("input,select")
-            ? "switch"
-            : "click",
-      );
+      uiSound(family(el));
     },
     true,
   );
   document.addEventListener(
     "change",
     (e) => {
-      if (target(e)) cue("switch");
+      if (target(e)?.matches("select,input[type=range]")) uiSound("settings");
     },
     true,
   );

@@ -47,6 +47,6 @@ Run `node check.mjs` to check prompt uniqueness, source IDs, answer choices and 
 
 ## Sound
 
-Use the speaker in the top bar to set music and effects separately or mute everything. Your browser saves those settings. Audio starts after your first click, tap or keypress and pauses while the tab is hidden. During The Last Hop, every answer sounds the same until you finish.
+Use the speaker in the top bar to set music and effects separately or mute everything. Your browser saves those settings. Audio starts after your first click, tap or keypress and pauses while the tab is hidden. During The Last Hop, the clicks give no clues about whether you answered correctly.
 
-The 80 BPM instrumental plays locally through Web Audio. The click, tick, switch, open and close samples in `clips.js` come from [Kenney’s Interface Sounds 1.0](https://opengameart.org/content/interface-sounds) under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). They’re trimmed and converted to mono WAV.
+The 80 BPM instrumental plays locally through Web Audio. The click, tick, switch, open, close, scroll, select and pluck samples in `clips.js` come from [Kenney’s Interface Sounds 1.0](https://opengameart.org/content/interface-sounds) under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). They’re trimmed and converted to mono WAV.
