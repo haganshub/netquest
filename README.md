@@ -1,1 +1,37 @@
-# netquest
+# NetQuest
+
+[Play NetQuest](https://haganshub.github.io/netquest/) · [Study plan](https://haganshub.github.io/netquest/guide.html) · [25-question diagnostic](https://haganshub.github.io/netquest/diagnostic.html)
+
+A free browser dungeon crawler for anyone studying for Network+ N10-009. No account, ads or download.
+
+## How to play
+
+Pick a dungeon and choose a path at each fork. You start with three hearts. At camp, take a shield or heal one heart. Each run ends after ten questions or when you run out of hearts. Eight correct answers earn a key. Your best run sticks.
+
+All five keys open The Last Hop. Answer 25 questions in 25 minutes. The timer keeps running if you close the tab. Use one tab at a time. You get the answers and explanations at the end.
+
+| Correct | Ending |
+|---|---|
+| 0 to 19 | The Null King stands. Answer one training question correctly to try again. |
+| 20 to 21 | Narrow win |
+| 22 to 23 | Solid win |
+| 24 | Resounding win |
+| 25 | Perfect run and the Zero Packet Loss achievement |
+
+The final draws 6, 5, 5, 3 and 6 questions from the five domains, respectively. Questions can repeat across runs. NetQuest grades each answer equally. CompTIA uses a scaled score. An 80% run here doesn't guarantee a pass.
+
+## Studying
+
+The bank has 168 original prompts and 132 calculated variations. It samples all 25 numbered objective groups in the N10-009 version 6.0 outline. There are gaps within those groups. Use the [study plan](https://haganshub.github.io/netquest/guide.html) and practice on a lab network too.
+
+Progress shows first attempts, repeat attempts and recall after a delay. Missed items come due tomorrow. Correct streaks move the next review to 3, 7, 14 and 30 days. Saves use local browser storage. Clearing site data removes them.
+
+## Run locally
+
+Open index.html in a browser or run `python3 -m http.server 8000` in the project folder and visit http://localhost:8000/. No build step.
+
+To report a question, open an issue with the objective number, prompt and a source for the correction. Please leave actual exam questions out of issues and pull requests.
+
+Independent study project. CompTIA and Network+ are trademarks of CompTIA, Inc. No affiliation or endorsement. The MIT license covers the original code, art and study material here. Linked resources belong to their respective owners.
+
+Run `node check.mjs` to check prompt uniqueness, source IDs, answer choices and pool sizes.
