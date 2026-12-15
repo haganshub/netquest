@@ -7,6 +7,7 @@ const { bank, sources } = runInNewContext(source + "\n;({bank,sources})");
 assert.equal(new Set(bank.map((x) => x.o)).size, 25);
 assert.equal(new Set(bank.map((x) => x.q)).size, bank.length);
 for (const x of bank) {
+  assert(x.lesson?.startsWith("https://www.professormesser.com/"), x.q);
   assert(x.a && x.why && sources[x.src], x.q);
   assert.equal(new Set([...x.wrong, x.a]).size, x.wrong.length + 1, x.q);
   assert([0, 3].includes(x.wrong.length));

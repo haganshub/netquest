@@ -24,6 +24,8 @@ The final draws 6, 5, 5, 3 and 6 questions from the five domains, respectively. 
 
 The bank has 168 original prompts and 132 calculated variations. It samples all 25 numbered objective groups in the N10-009 version 6.0 outline. There are gaps within those groups. Use the [study plan](https://haganshub.github.io/netquest/guide.html) and practice on a lab network too.
 
+Select **Review** after an answer to see the explanation and optional lesson links in a pop-up. Open missed questions from Progress to retry them. Final answers stay hidden until the attempt ends.
+
 Progress shows first attempts, repeat attempts and recall after a delay. Missed items come due tomorrow. Correct streaks move the next review to 3, 7, 14 and 30 days. Saves use local browser storage. Clearing site data removes them.
 
 ## Run locally

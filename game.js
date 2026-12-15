@@ -99,11 +99,88 @@ const cleared = () => s.best.filter((x) => x >= 80).length;
 const openFinal = () => cleared() === 5 && !s.retry;
 const domain = (i) => Number(bank[i].o[0]) - 1;
 const reviewLink = (q) =>
-  '<a target="_blank" rel="noopener" href="' +
-  sources[q.src] +
-  '">Review ' +
-  q.o +
-  " ›</a>";
+  btn("Review " + q.o, "showReview(" + bank.indexOf(q) + ")", "link");
+function showReview(i, practice = false) {
+  if (run?.final && !run.done) return;
+  const dialog = document.getElementById("review");
+  const q = bank[i],
+    h = s.history[i],
+    answer = run?.answers.find((x) => x.i === i);
+  const value = answer?.value ?? h?.value,
+    ok = answer?.ok ?? h?.last;
+  const lesson = q.lesson
+    .split("/")
+    .filter(Boolean)
+    .pop()
+    .replace(/-n10-009(-2)?$/, "")
+    .replaceAll("-", " ");
+  const external = (url, label) =>
+    '<a href="' +
+    safe(url) +
+    '" target="_blank" rel="noopener noreferrer">' +
+    safe(label) +
+    " ›</a>";
+  let source =
+    q.src === 7
+      ? "IANA port assignments"
+      : q.src === 14
+        ? "Wireshark display filters"
+        : "RFC " + sources[q.src].match(/rfc(\d+)/i)?.[1];
+  dialog.style.setProperty("--c", colors[domain(i)]);
+  dialog.innerHTML =
+    '<aside><div class="tag">Review / ' +
+    q.o +
+    " · " +
+    topics[q.o] +
+    "</div>" +
+    btn("Close", "this.closest(&quot;dialog&quot;).close()", "link") +
+    '</aside><h2 id="reviewTitle">' +
+    safe(q.q) +
+    "</h2>" +
+    '<div class="response">' +
+    (ok
+      ? ""
+      : '<small>Your answer</small><p class="bad">' +
+        safe(value ?? "Previous answer unavailable") +
+        "</p>") +
+    "<small>" +
+    (ok ? "Your answer · Correct" : "Correct answer") +
+    '</small><h3 class="good">' +
+    safe(q.a) +
+    "</h3></div>" +
+    "<h3>Why it works</h3><p>" +
+    safe(q.why) +
+    "</p>" +
+    '<hr><h3>More on this topic</h3><small>These links open in a new tab.</small><div class="resources">' +
+    external(
+      q.lesson,
+      "Professor Messer · " + lesson.replace(/^./, (c) => c.toUpperCase()),
+    ) +
+    (q.src === 2 ? "" : external(sources[q.src], source)) +
+    (q.o === "1.7"
+      ? external(
+          "https://www.practicalnetworking.net/stand-alone/subnetting-mastery/",
+          "Practical Networking · Subnetting",
+        )
+      : external(
+          "https://www.comptia.org/en-us/certifications/network/",
+          "CompTIA · Exam overview",
+        )) +
+    "</div>" +
+    (practice
+      ? btn(
+          "Try again",
+          "this.closest(&quot;dialog&quot;).close();review(" + i + ")",
+          "primary",
+        )
+      : btn(
+          "Back to " + (run.done ? "results" : "question"),
+          "this.closest(&quot;dialog&quot;).close()",
+          "primary",
+        ));
+  dialog.showModal();
+  dialog.scrollTop = 0;
+}
 function scene(d) {
   return (
     '<div class="scene" data-d="' +
@@ -453,6 +530,7 @@ function submitAnswer(value) {
   r.answers.push({ i, ok, value: value.slice(0, 120) });
   r.score += +ok;
   record(i, ok);
+  s.history[i].value = value.slice(0, 120);
   if (r.final) {
     save();
     if (r.answers.length === 25) return finish();
@@ -474,7 +552,13 @@ function submitAnswer(value) {
     '<h3 class="' +
     (ok ? "good" : "bad") +
     '">' +
-    (ok ? "Correct" : blocked ? "Shield used" : "Lost a heart") +
+    (ok
+      ? "Correct"
+      : r.review
+        ? "Try again"
+        : blocked
+          ? "Shield used"
+          : "Lost a heart") +
     " · " +
     safe(q.a) +
     "</h3><p>" +
@@ -560,24 +644,18 @@ function finish() {
       r.answers
         .map((x) => {
           let q = bank[x.i];
-          return (
-            '<details><summary><b class="' +
-            (x.ok ? "good" : "bad") +
-            '">' +
-            (x.ok ? "✓" : "×") +
-            " " +
-            q.o +
-            "</b> " +
-            safe(q.q) +
-            '</summary><div class="panel">' +
-            (x.ok ? "" : "<p>Your answer: " + safe(x.value) + "</p>") +
-            "<b>" +
-            safe(q.a) +
-            "</b><p>" +
-            safe(q.why) +
-            "</p>" +
-            reviewLink(q) +
-            "</div></details>"
+          return btn(
+            '<b class="' +
+              (x.ok ? "good" : "bad") +
+              '">' +
+              (x.ok ? "✓" : "×") +
+              " " +
+              q.o +
+              "</b>" +
+              safe(q.q) +
+              "<span>Review ›</span>",
+            "showReview(" + x.i + ")",
+            "reviewRow",
           );
         })
         .join("") +
@@ -599,7 +677,7 @@ function stats() {
       due.length +
       " due for review</p>" +
       (due.length
-        ? btn("Review a due question", "review(" + due[0][0] + ")", "primary")
+        ? btn("Practice a due question", "review(" + due[0][0] + ")", "primary")
         : "") +
       '<div class="grid">' +
       names
@@ -645,7 +723,11 @@ function stats() {
         .map(
           ([i]) =>
             "<div>" +
-            btn(safe(bank[i].q), "review(" + i + ")", "link") +
+            btn(
+              safe(bank[i].q) + "<span>Review ›</span>",
+              "showReview(" + i + ",true)",
+              "reviewRow",
+            ) +
             "</div>",
         )
         .join(""),
