@@ -91,6 +91,16 @@
     html:has(dialog[open]) {
       overflow: hidden;
     }
+    .answerLine {
+      padding: 14px;
+      background: #090f19;
+      border-radius: 10px;
+      color: #bac9d9;
+    }
+    #keyAnswer {
+      color: #77f3ca;
+      font-weight: 600;
+    }
     dialog header {
       display: flex;
       align-items: center;
@@ -498,6 +508,10 @@
       <form method="dialog"><button autofocus>Close</button></form>
     </header>
     <h2 id="question"></h2>
+    <div class="answerLine">
+      Correct answer: <strong id="keyAnswer"></strong>
+    </div>
+    <h2 id="lesson"></h2>
     <p id="answer"></p>
     <h3>In practice</h3>
     <div id="points"></div>
@@ -509,6 +523,12 @@
       53, 57, 142, 65, 68, 71, 76,
     ];
     const card = document.querySelector("dialog");
+    const questions = document.querySelectorAll("body > ol li");
+    function contentOnly(item) {
+      const copy = item.cloneNode(true);
+      copy.querySelectorAll("strong,button").forEach((el) => el.remove());
+      return copy.textContent.trim();
+    }
     document.querySelectorAll("details button").forEach((button, i) => {
       const item = button.closest("li");
       const label = item.querySelector("strong").textContent;
@@ -516,7 +536,9 @@
       button.addEventListener("click", () => {
         card.querySelector("#objective").textContent = "REVIEW / " + label;
         const note = studyNotes[diagnosticNotes[i]];
-        card.querySelector("#question").textContent = note.title;
+        card.querySelector("#question").textContent = contentOnly(questions[i]);
+        card.querySelector("#keyAnswer").textContent = contentOnly(item);
+        card.querySelector("#lesson").textContent = note.title;
         card.querySelector("#answer").textContent = note.info;
         const points = card.querySelector("#points");
         points.innerHTML =

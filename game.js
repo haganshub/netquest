@@ -122,6 +122,13 @@ function compareChoices(q, selected) {
       .join("")
   );
 }
+function answerLine(q) {
+  return (
+    '<div class="answerLine">Correct answer: <strong class="good">' +
+    safe(q.a) +
+    "</strong></div>"
+  );
+}
 function showReview(i, practice = false, selected = null, saved = null) {
   if (run?.final && !run.done) return;
   const dialog = document.getElementById("review");
@@ -155,33 +162,28 @@ function showReview(i, practice = false, selected = null, saved = null) {
     (saved ? " · Run #" + saved.number : "") +
     "</div>" +
     btn("Close", "this.closest(&quot;dialog&quot;).close()", "link") +
-    '</aside><h2 id="reviewTitle">' +
+    '</aside><div class="response"><small>Question · ' +
+    (ok ? "Correct" : value === "Unanswered" ? "Unanswered" : "Missed") +
+    '</small><h2 id="reviewTitle">' +
+    safe(q.q) +
+    "</h2>" +
+    answerLine(q) +
+    (ok || value === "Unanswered"
+      ? ""
+      : '<div class="yourAnswer">Your answer: <strong class="bad">' +
+        safe(value ?? "Previous answer unavailable") +
+        "</strong></div>") +
+    "</div>" +
+    (selected ? compareChoices(q, selected) : "") +
+    "<h2>" +
     safe(note.title) +
     "</h2>" +
-    (selected ? compareChoices(q, selected) : "") +
     '<p class="concept">' +
     safe(note.info) +
     "</p>" +
     '<div class="example"><h3>In practice</h3><p>' +
     safe(note.example) +
     "</p></div>" +
-    (saved ? "<details open>" : "<details>") +
-    "<summary>Question and answer · " +
-    (ok ? "Correct" : value === "Unanswered" ? "Unanswered" : "Missed") +
-    "</summary><p>" +
-    safe(q.q) +
-    "</p>" +
-    '<div class="response">' +
-    (ok
-      ? ""
-      : '<small>Your answer</small><p class="bad">' +
-        safe(value ?? "Previous answer unavailable") +
-        "</p>") +
-    "<small>" +
-    (ok ? "Your answer · Correct" : "Correct answer") +
-    '</small><h3 class="good">' +
-    safe(q.a) +
-    "</h3></div></details>" +
     (selected ? "" : compareChoices(q, null)) +
     '<hr><h3>Sources</h3><small>Open in a new tab</small><div class="resources">' +
     refs.map(([label, url]) => external(url, label)).join("") +
@@ -815,8 +817,10 @@ function finish() {
               (x.ok ? "✓" : "×") +
               " " +
               q.o +
-              "</b>" +
+              "</b><div>" +
               safe(q.q) +
+              answerLine(q) +
+              "</div>" +
               "<span>Review ›</span>",
             "showReview(" + x.i + ")",
             "reviewRow",
@@ -939,6 +943,7 @@ function drawRuns() {
                 bank[i].o +
                 "</small><br>" +
                 safe(bank[i].q) +
+                answerLine(bank[i]) +
                 "</div><span>Review ›</span></button>"
               );
             })
