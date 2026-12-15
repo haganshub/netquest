@@ -134,6 +134,36 @@
         display: none;
       }
     }
+    dialog .definitions {
+      margin: 16px 0;
+    }
+    dialog .terms {
+      font-size: 15px;
+      line-height: 1.42;
+      margin: 10px 0 18px;
+    }
+    dialog .terms dt {
+      font-weight: 600;
+      color: #eef5ff;
+    }
+    dialog .terms strong {
+      color: var(--c, #77f3ca);
+    }
+    dialog .terms dd {
+      margin: 3px 0 12px;
+      color: #b1c2d4;
+    }
+    dialog .moreTerms {
+      margin: 10px 0 20px;
+      overflow-wrap: anywhere;
+    }
+    dialog .moreTerms summary {
+      font-size: 14px;
+      font-weight: 600;
+      padding: 3px 0;
+      cursor: pointer;
+      color: #83dcca;
+    }
   </style>
   <a href="./">NetQuest</a>
   ·
@@ -511,11 +541,13 @@
     <div class="answerLine">
       Correct answer: <strong id="keyAnswer"></strong>
     </div>
+    <div id="vocabulary"></div>
     <h2 id="lesson"></h2>
     <p id="answer"></p>
     <h3>In practice</h3>
     <div id="points"></div>
   </dialog>
+  <script src="terms.js"></script>
   <script src="study.js"></script>
   <script>
     const diagnosticNotes = [
@@ -538,6 +570,11 @@
         const note = studyNotes[diagnosticNotes[i]];
         card.querySelector("#question").textContent = contentOnly(questions[i]);
         card.querySelector("#keyAnswer").textContent = contentOnly(item);
+        card.querySelector("#vocabulary").innerHTML = reviewTerms(
+          contentOnly(questions[i]),
+          contentOnly(item),
+          note,
+        );
         card.querySelector("#lesson").textContent = note.title;
         card.querySelector("#answer").textContent = note.info;
         const points = card.querySelector("#points");

@@ -37,3 +37,30 @@ for (const [index, n] of [6, 5, 5, 3, 6].entries()) {
   assert(pool.filter((x) => !x.hard).length >= 12);
 }
 console.log(bank.length, "prompts checked across 25 groups");
+const { termsIn, reviewTerms, terms } = runInNewContext(
+  readFileSync(new URL("terms.js", import.meta.url), "utf8") +
+    "\n;({termsIn,reviewTerms,terms})",
+);
+for (const [short, [full, meaning]] of Object.entries(terms)) {
+  assert(termsIn(short).has(short) && full && meaning, short);
+}
+assert.equal(
+  termsIn("certificate SAN").get("SAN")[0],
+  "Subject Alternative Name",
+);
+assert.equal(termsIn("SAN").get("SAN")[0], "Storage Area Network");
+assert.equal(termsIn("20 A").get("A")[0], "Ampere");
+assert(!termsIn("A switch").has("A"));
+for (const term of ["PoE+", "VLAN", "DNSSEC", "SNMPv3", "802.1Q", "PCI DSS"]) {
+  assert(termsIn("PoE+ VLANs DNSSEC SNMPv3 802.1Q PCI DSS").has(term), term);
+}
+bank.forEach((q, i) =>
+  assert(
+    !reviewTerms(q.q, q.a, studyFor(i, q), q.why).includes("undefined"),
+    q.q,
+  ),
+);
+console.log(Object.keys(terms).length, "review terms checked");
+for (const [i, q] of bank.entries()) {
+  assert(reviewTerms(q.q, q.a, studyFor(i, q), q.why).includes("<dt>"), q.q);
+}

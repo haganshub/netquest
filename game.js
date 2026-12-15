@@ -117,7 +117,14 @@ function compareChoices(q, selected) {
           safe(choice) +
           "</summary><p>" +
           safe(q.alternatives[choice]) +
-          "</p></details>",
+          "</p>" +
+          definitionList(
+            termsIn(
+              choice === "A" ? choice : choice + " " + q.alternatives[choice],
+              q.q,
+            ),
+          ) +
+          "</details>",
       )
       .join("")
   );
@@ -175,6 +182,13 @@ function showReview(i, practice = false, selected = null, saved = null) {
         "</strong></div>") +
     "</div>" +
     (selected ? compareChoices(q, selected) : "") +
+    reviewTerms(
+      q.q,
+      q.a,
+      note,
+      q.why,
+      !ok && q.wrong.includes(value) ? value : "",
+    ) +
     "<h2>" +
     safe(note.title) +
     "</h2>" +
