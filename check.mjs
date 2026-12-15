@@ -32,7 +32,8 @@ assert.equal(
 );
 for (const [index, n] of [6, 5, 5, 3, 6].entries()) {
   const pool = bank.filter((x) => Number(x.o[0]) === index + 1);
-  assert(pool.filter((x) => x.hard).length >= n);
-  assert(pool.filter((x) => !x.hard).length >= 9);
+  // Allow two misses and a shielded hit before the last correct boss answer.
+  assert(pool.filter((x) => x.hard).length >= Math.max(6, n));
+  assert(pool.filter((x) => !x.hard).length >= 12);
 }
 console.log(bank.length, "prompts checked across 25 groups");

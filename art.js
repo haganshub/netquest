@@ -453,3 +453,97 @@ function revealArt(card, d, seen) {
   sprite.height = 130;
   portrait(card.querySelector(".sprite"), d, seen, 213);
 }
+
+// Each elite has its own silhouette and leaves the boss portrait hidden.
+function paintElite(canvas, d) {
+  const c = canvas.getContext("2d"),
+    ink = "#080f1e",
+    accent = colors[d];
+  c.fillStyle = "#06091877";
+  c.fillRect(0, 0, 320, 130);
+  const sprites = [
+    [
+      "  A     A  ",
+      "  AA   AA  ",
+      " BCCBBBCCB ",
+      "BCDBBBBB D ",
+      " BCBBBAAB  ",
+      "  BBBABBB C",
+      " C BBBBB   ",
+      "   CAAAC   ",
+      "    BCB    ",
+      "     A     ",
+    ],
+    [
+      "B         B",
+      "CC   W   CC",
+      " BC  A  CB ",
+      "  BBBBBBB  ",
+      " BCCDDDCCB ",
+      "BBBAAAAABBB",
+      " CBBBBBBBC ",
+      "  CBBABBC  ",
+      "  BCBCBCB  ",
+      "  A  C  A  ",
+    ],
+    [
+      " AAAAAAA ",
+      "  CWWW C ",
+      "  BAAA B ",
+      "   CAC   ",
+      "    W    ",
+      "   CBC   ",
+      "  BBABB  ",
+      "  CAAAC  ",
+      " AAAAAAA ",
+    ],
+    [
+      "    CWC    ",
+      "  CCCA CCC ",
+      " ABBCACBBA ",
+      " ABCBBB CBA",
+      " ABBAWABBA ",
+      "  CBBA BBC ",
+      "   CBABC   ",
+      "    CAC    ",
+      "     A     ",
+    ],
+    [
+      " CC   A    ",
+      "  BCC BBA  ",
+      "  CCCBBBB  ",
+      " BBBAAWBBB ",
+      "C AABBB C  ",
+      "   BCB BBA ",
+      "  CBBCB    ",
+      "  C  BB C  ",
+      " A   C     ",
+    ],
+  ];
+  const sprite = sprites[d];
+  const fill = { A: accent, W: "#ffffff", B: ink, C: "#485775", D: "#8194b4" };
+  for (let i = 0; i < 20; i++) {
+    const angle = (i * Math.PI) / 10;
+    c.fillStyle = i % 5 === 0 ? "#fff" : accent;
+    c.fillRect(
+      Math.round(159 + Math.sin(angle) * 41),
+      Math.round(61 + Math.cos(angle) * 36),
+      2,
+      2,
+    );
+  }
+  for (const outline of [true, false])
+    sprite.forEach((row, y) =>
+      [...row].forEach((v, x) => {
+        if (!fill[v]) return;
+        const pad = outline ? 2 : 0;
+        c.fillStyle = outline ? ink : fill[v];
+        c.fillRect(
+          160 + 5 * x - row.length * 2.5 - pad,
+          62 + y * 5 - sprite.length * 2.5 - pad,
+          5 + pad * 2,
+          5 + pad * 2,
+        );
+      }),
+    );
+}

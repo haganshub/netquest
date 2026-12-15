@@ -45,6 +45,7 @@ const key = "netquest.v1",
     best: [0, 0, 0, 0, 0],
     history: {},
     xp: 0,
+    runs: [],
     finals: [],
     seen: [],
     quiet: false,
@@ -121,12 +122,12 @@ function compareChoices(q, selected) {
       .join("")
   );
 }
-function showReview(i, practice = false, selected = null) {
+function showReview(i, practice = false, selected = null, saved = null) {
   if (run?.final && !run.done) return;
   const dialog = document.getElementById("review");
   const q = bank[i],
     h = s.history[i],
-    answer = run?.answers.find((x) => x.i === i);
+    answer = saved ?? run?.answers.find((x) => x.i === i);
   const value = answer?.value ?? h?.value,
     ok = answer?.ok ?? h?.last;
   const note = studyFor(i, q);
@@ -151,6 +152,7 @@ function showReview(i, practice = false, selected = null) {
     q.o +
     " · " +
     topics[q.o] +
+    (saved ? " · Run #" + saved.number : "") +
     "</div>" +
     btn("Close", "this.closest(&quot;dialog&quot;).close()", "link") +
     '</aside><h2 id="reviewTitle">' +
@@ -163,7 +165,8 @@ function showReview(i, practice = false, selected = null) {
     '<div class="example"><h3>In practice</h3><p>' +
     safe(note.example) +
     "</p></div>" +
-    "<details><summary>Question and answer · " +
+    (saved ? "<details open>" : "<details>") +
+    "<summary>Question and answer · " +
     (ok ? "Correct" : value === "Unanswered" ? "Unanswered" : "Missed") +
     "</summary><p>" +
     safe(q.q) +
@@ -259,11 +262,97 @@ function go(i) {
   page = ["Dungeons", "Progress", "Settings"][i];
   [home, stats, settings][i]();
 }
+const elites = [
+  "The Fragment",
+  "The Relay",
+  "The Clock Thief",
+  "The Sentinel",
+  "The Glitch",
+];
+const threats = [
+  "Missing a piece?",
+  "Let’s see what gets through.",
+  "You’re running late.",
+  "Name and purpose.",
+  "Works on my end.",
+];
+
+// Coverage counts distinct answered IDs, independently of rank and scheduling.
+function coverage(d) {
+  const pool = bank
+    .map((_, i) => i)
+    .filter((i) => (d === 5 ? bank[i].hard : domain(i) === d));
+  const count = pool.filter((i) => s.history[i]?.n > 0).length;
+  const pct = Math.round((count * 100) / pool.length);
+  return (
+    '<div class="coverage"><aside><small>' +
+    (d === 5 ? "Final pool" : "Questions") +
+    " · " +
+    count +
+    " / " +
+    pool.length +
+    "</small><small>" +
+    pct +
+    "% answered</small></aside>" +
+    bar(pct) +
+    "</div>"
+  );
+}
+function encounter(r) {
+  if (r.review || r.final) return null;
+  if (r.room === 5)
+    return { max: 2, name: elites[r.d], line: threats[r.d], type: "Elite" };
+  if (r.room === 10)
+    return { max: 3, name: enemies[r.d], line: taunts[r.d], type: "Boss" };
+  return null;
+}
+function health(r) {
+  const foe = encounter(r);
+  if (!foe) return "";
+  const left = foe.max - r.hits;
+  return (
+    '<div class="enemy" aria-live="polite"><aside><div><span class="tag">' +
+    foe.type +
+    " / </span><b>" +
+    foe.name +
+    "</b></div><b>" +
+    left +
+    " / " +
+    foe.max +
+    ' HP</b></aside><div class="segments" role="meter" aria-label="' +
+    foe.name +
+    ' health" aria-valuemin="0" aria-valuemax="' +
+    foe.max +
+    '" aria-valuenow="' +
+    left +
+    '">' +
+    Array.from(
+      { length: foe.max },
+      (_, i) => '<i class="' + (i < left ? "lit" : "") + '"></i>',
+    ).join("") +
+    "</div><small>" +
+    (left ? "“" + foe.line + "”" : "Defeated") +
+    "</small></div>"
+  );
+}
+function advance() {
+  const r = run;
+  if (!r.locked || r.done) return;
+  r.locked = false;
+  if (!r.hp || (r.room === 10 && r.hits === 3)) return finish();
+  const foe = encounter(r);
+  if (!foe || r.hits === foe.max) {
+    r.room++;
+    r.hits = 0;
+  }
+  route();
+}
+
 function home() {
   view(
     '<aside><div><div class="tag">Campaign / Network+ N10-009</div><h1>Choose a dungeon</h1></div><div class="row"><b>' +
       cleared() +
-      ' / 5 conquered</b></div></aside><p>Get 8 out of 10 in each dungeon to unlock The Last Hop.</p><div class="grid">' +
+      ' / 5 conquered</b></div></aside><p>Beat each boss with at least 80% accuracy for the run. Five keys unlock The Last Hop.</p><div class="grid">' +
       names
         .map((n, d) => {
           let final = d === 5,
@@ -297,7 +386,9 @@ function home() {
             bar(p) +
             "<small>" +
             (final ? cleared() + " / 5 keys" : "Best " + p + "%") +
-            "</small></div></div></button>"
+            "</small></div>" +
+            coverage(d) +
+            "</div></button>"
           );
         })
         .join("") +
@@ -327,7 +418,7 @@ function intro(d) {
             : s.retry
               ? "<p>Get one question right in a training dungeon to try again.</p>"
               : "<p>Earn all five keys first.</p>")
-        : "<p>10 rooms · 3 hearts · 1 key</p><p>Pick a route. Every miss costs a heart unless you have a shield. Stop at camp after room four. Get at least eight right to earn your key.</p>" +
+        : "<p>10 rooms · 3 hearts · 1 key</p><p>Room 5 takes two correct answers. Beat the elite to heal one heart or gain a blue shield heart at full health.</p><p>Room 10 takes three correct answers. Each miss costs a shield or a heart. Defeat the boss with at least 80% accuracy across the run to earn your key.</p>" +
           btn("Enter dungeon", "start(" + d + ")", "primary")) +
       "</div></div></div>",
     d,
@@ -351,6 +442,10 @@ function start(d) {
   run = {
     d,
     final: d === 5,
+    room: 1,
+    hits: 0,
+    number: (s.runs.at(-1)?.number ?? 0) + 1,
+    started: Date.now(),
     hp: 3,
     shield: 0,
     answers: [],
@@ -367,25 +462,16 @@ function start(d) {
     s.active = run;
     save();
     ask(run.list[0]);
-  } else route();
+  } else {
+    snapshot(run);
+    save();
+    route();
+  }
 }
 function route() {
-  let { d, answers } = run,
-    n = answers.length;
-  if (n === 4 && !run.camp) {
-    view(
-      '<div class="hero"><div class="tag">Room 04 / Camp</div><h1>Repair station</h1><p>One stop. Pick a supply before heading back in.</p><div class="choices">' +
-        btn("♥ Restore one heart", "camp(0)") +
-        btn("◈ Block the next hit", "camp(1)") +
-        "</div><small>" +
-        run.hp +
-        " of 3 hearts left. At full health, take the shield.</small></div>",
-      d,
-    );
-    if (run.hp === 3) main.querySelector("button").disabled = true;
-    return;
-  }
-  let ids = candidates(d, n === 9).filter(
+  let { d, answers, room } = run;
+  const foe = encounter(run);
+  let ids = candidates(d, room === 10).filter(
     (i) => !answers.some((x) => x.i === i),
   );
   let groups = [...new Set(ids.map((i) => bank[i].o))];
@@ -400,13 +486,16 @@ function route() {
       answers.filter((x) => bank[x.i].o === bank[a].o).length -
       answers.filter((x) => bank[x.i].o === bank[b].o).length,
   );
-  if (n === 9) return ask(options[0]);
+  if (room === 10 || (foe && answers.some((x) => x.room === room)))
+    return ask(options[0]);
   view(
     '<div class="hero">' +
       hud() +
       '<div class="panel" style="padding:0"><canvas></canvas><div class="info"><div class="tag">' +
       names[d] +
-      '</div><h2>Pick a path</h2><div class="choices">' +
+      "</div><h2>" +
+      (foe ? "Elite encounter · Pick your first question" : "Pick a path") +
+      '</h2><div class="choices">' +
       options
         .slice(0, 2)
         .map((i, k) =>
@@ -422,31 +511,34 @@ function route() {
           ),
         )
         .join("") +
-      "</div><small>Room 5 starts after camp. The boss waits in room 10.</small></div></div></div>",
+      "</div><small>" +
+      (room < 5
+        ? "Elite in room 5 · Boss in room 10"
+        : room === 5
+          ? "Land two hits to earn a heart or shield."
+          : "The boss waits in room 10. Land three hits to win.") +
+      "</small></div></div></div>",
     d,
   );
 }
-function camp(k) {
-  run.camp = true;
-  if (k) run.shield = 1;
-  else run.hp = Math.min(3, run.hp + 1);
-  route();
-}
 function hud() {
   let r = run,
-    n = r.answers.length,
+    n = r.final ? r.answers.length : (r.room ?? 1) - 1,
     total = r.final ? 25 : 10;
   return (
     "<aside><b>" +
     names[r.d] +
+    (r.number ? " <small>· Run #" + r.number + "</small>" : "") +
     "</b>" +
     (r.final
       ? '<b id="clock"></b>'
       : '<b><span class="heart">' +
         "♥".repeat(r.hp) +
         "♡".repeat(3 - r.hp) +
-        "</span> " +
-        (r.shield ? "◈ Shield" : "") +
+        (r.shield
+          ? '<span class="shield" role="img" aria-label="Shield ready" title="Blocks the next hit">♥</span>'
+          : "") +
+        "</span>" +
         "</b>") +
     '</aside><div class="row" style="margin:14px 0"><small>Room ' +
     Math.min(total, n + 1) +
@@ -460,7 +552,7 @@ function hud() {
 function ask(i) {
   let q = bank[i],
     r = run,
-    boss = r.final || r.answers.length === 9;
+    boss = r.final || r.room === 10;
   if (boss && !s.seen[r.d]) {
     s.seen[r.d] = true;
     save();
@@ -471,13 +563,15 @@ function ask(i) {
   view(
     '<div class="hero">' +
       hud() +
-      (boss
+      (r.final
         ? '<div class="panel" style="padding:0"><canvas></canvas></div><h3>' +
           enemies[r.d] +
           " <small>“" +
           taunts[r.d] +
           "”</small></h3>"
-        : "") +
+        : encounter(r)
+          ? '<div class="panel battle"><canvas></canvas>' + health(r) + "</div>"
+          : "") +
       '<div class="panel"><div class="tag">' +
       (r.final ? "Final encounter" : q.o + " / " + topics[q.o]) +
       "</div><h2>" +
@@ -496,6 +590,8 @@ function ask(i) {
     r.d,
     boss,
   );
+  if (encounter(r) && r.room === 5)
+    paintElite(main.querySelector(".battle canvas"), r.d);
 }
 function tick() {
   let t = Math.ceil((run.end - Date.now()) / 1000);
@@ -534,6 +630,8 @@ function record(i, ok) {
 function backToStats() {
   run = null;
   stats();
+  if (journal.open)
+    document.getElementById("entry" + journal.open)?.scrollIntoView();
 }
 function submitAnswer(value) {
   let r = run;
@@ -543,7 +641,7 @@ function submitAnswer(value) {
   let i = r.i,
     q = bank[i],
     ok = value.trim().toLowerCase() === q.a.toLowerCase();
-  r.answers.push({ i, ok, value: value.slice(0, 120) });
+  r.answers.push({ i, ok, room: r.room, value: value.slice(0, 120) });
   r.score += +ok;
   record(i, ok);
   s.history[i].value = value.slice(0, 120);
@@ -555,6 +653,36 @@ function submitAnswer(value) {
   let blocked = !ok && r.shield;
   if (blocked) r.shield = 0;
   else if (!ok) r.hp--;
+  let message = "";
+  const foe = encounter(r);
+  if (foe) {
+    if (ok) r.hits++;
+    if (r.hits === foe.max && r.room === 5) {
+      if (r.hp === 3) {
+        r.shield = 1;
+        message =
+          "Elite defeated. Blue heart earned. Your next hit is blocked.";
+      } else {
+        r.hp++;
+        message = "Elite defeated. One heart restored.";
+      }
+    } else if (r.hits === foe.max) message = "Boss defeated.";
+    else if (r.hp)
+      message =
+        (foe.max - r.hits === 1
+          ? "One more correct answer"
+          : foe.max - r.hits + " correct answers left") +
+        " to defeat " +
+        foe.name +
+        ".";
+    main.querySelector(".enemy").outerHTML = health(r);
+  }
+  const ended = !r.hp || (r.room === 10 && r.hits === 3);
+  if (!r.review) {
+    if (ended) saveTraining(r);
+    else snapshot(r);
+  }
+
   save();
   main.querySelectorAll(".choices button").forEach((b, j) => {
     const choice = r.opts[j];
@@ -586,13 +714,19 @@ function submitAnswer(value) {
     safe(q.a) +
     "</h3><p>" +
     safe(q.why) +
-    "</p><aside>" +
+    "</p>" +
+    (message ? '<p class="battleNote">' + message + "</p>" : "") +
+    "<aside>" +
     reviewLink(q) +
     (r.review
       ? btn("Progress", "backToStats()", "primary")
       : btn(
-          r.hp && r.answers.length < 10 ? "Continue" : "See results",
-          r.hp && r.answers.length < 10 ? "route()" : "finish()",
+          ended
+            ? "See results"
+            : foe && r.hits < foe.max
+              ? "Next question"
+              : "Continue",
+          "advance()",
           "primary",
         )) +
     "</aside>";
@@ -603,15 +737,18 @@ function finish() {
   r.done = true;
   clearInterval(timer);
   let d = r.d,
-    p = r.score * (r.final ? 4 : 10),
-    won = p >= 80;
+    total = r.final ? 25 : r.answers.length,
+    p = total ? Math.round((r.score * 100) / total) : 0,
+    clearedBoss = r.room === 10 && r.hits === 3,
+    won = p >= 80 && (r.final || clearedBoss);
   if (r.final) {
     s.finals.push(p);
     s.retry = !won;
     delete s.active;
     for (let i of r.list.slice(r.answers.length))
       r.answers.push({ i, ok: false, value: "Unanswered" });
-  } else s.best[d] = Math.max(s.best[d], p);
+    snapshot(r, won ? "Passed" : "Failed");
+  } else if (!r.review && r.answers.length) saveTraining(r);
   save();
   let title = r.final
     ? p === 100
@@ -638,7 +775,9 @@ function finish() {
             : "“Back to the maps. I’ll be here.”"
     : won
       ? "Key secured. Your best score is saved."
-      : "Your progress is saved. Get eight right in one run for the key.";
+      : clearedBoss
+        ? "Boss defeated. Reach 80% accuracy across the run for the key."
+        : "Out of hearts. Your answers are saved in Progress.";
   let missed = r.answers.filter((x) => !x.ok),
     weak = missed.length ? domain(missed[0].i) : 0;
   view(
@@ -646,10 +785,12 @@ function finish() {
       (p === 100 && r.final ? "win" : "") +
       '" style="padding:0"><div class="cut"><canvas></canvas>' +
       (p === 100 && r.final ? "<span>NETWORK RESTORED</span>" : "") +
-      '</div><div class="info"><div class="tag">NetQuest score · ' +
+      '</div><div class="info"><div class="tag">Run #' +
+      r.number +
+      " · NetQuest score · " +
       r.score +
       " / " +
-      (r.final ? 25 : 10) +
+      total +
       " · " +
       p +
       "%</div><h1>" +
@@ -684,9 +825,197 @@ function finish() {
         .join("") +
       "</div>",
     d,
-    !won && s.seen[d],
+    !won && s.seen[d] && !clearedBoss,
   );
 }
+// Store the submitted answers separately from the spaced review counters.
+function snapshot(r, status = "Left early") {
+  if (!r.number || r.review) return;
+  const entry = {
+    number: r.number,
+    d: r.d,
+    started: r.started,
+    status,
+    score: r.score,
+    room: r.final ? Math.min(25, r.answers.length) : r.room,
+    answers: r.answers.map((x) => [x.i, +x.ok, x.value, x.room]),
+  };
+  const prev = s.runs.at(-1);
+  if (prev?.number === r.number) s.runs[s.runs.length - 1] = entry;
+  else s.runs.push(entry);
+}
+function saveTraining(r) {
+  const won = r.room === 10 && r.hits === 3;
+  const accuracy = Math.round((100 * r.score) / r.answers.length);
+  if (won || accuracy < 80) s.best[r.d] = Math.max(s.best[r.d], accuracy);
+  snapshot(
+    r,
+    !won
+      ? "Out of hearts"
+      : accuracy >= 80
+        ? "Conquered"
+        : "Boss defeated · Below 80%",
+  );
+}
+const journal = { sort: "new", d: "all", page: 0, open: 0, missed: false };
+function runHistory() {
+  return (
+    '<section id="journal"><h2>Run history</h2><p>Pick a run to review its answers. Practice retries stay separate.</p><div class="filters"><label>Dungeon<select id="domainFilter" onchange="filterRuns(\'d\',this.value)"><option value="all">All dungeons</option>' +
+    names
+      .map((n, i) => '<option value="' + i + '">' + n + "</option>")
+      .join("") +
+    '</select></label><label>Sort by<select id="sortRuns" onchange="filterRuns(\'sort\',this.value)"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="high">Highest accuracy</option><option value="low">Lowest accuracy</option></select></label></div><div id="runList"></div></section>'
+  );
+}
+function filterRuns(k, value) {
+  journal[k] = value;
+  if (k !== "page") journal.page = 0;
+  journal.open = 0;
+  drawRuns();
+}
+function openRun(n) {
+  journal.open = journal.open === n ? 0 : n;
+  journal.missed = false;
+  drawRuns();
+  const trigger = document.getElementById("entry" + n);
+  trigger.focus({ preventScroll: true });
+  trigger.scrollIntoView({ block: "nearest" });
+}
+function drawRuns() {
+  const j = journal;
+  document.getElementById("domainFilter").value = j.d;
+  document.getElementById("sortRuns").value = j.sort;
+  const items = s.runs.filter((x) => j.d === "all" || x.d === Number(j.d));
+  const ratio = (x) => (x.answers.length ? x.score / x.answers.length : -1);
+  items.sort(
+    (a, b) =>
+      ({
+        new: b.number - a.number,
+        old: a.number - b.number,
+        high: ratio(b) - ratio(a),
+        low: ratio(a) - ratio(b),
+      })[j.sort] || b.number - a.number,
+  );
+  const pages = Math.ceil(items.length / 6);
+  const rows = items
+    .slice(j.page * 6, j.page * 6 + 6)
+    .map((x) => {
+      const expanded = j.open === x.number;
+      const when = new Date(x.started).toLocaleString(undefined, {
+        dateStyle: "medium",
+        timeStyle: "short",
+      });
+      const count = x.answers.length;
+      const missed = count - x.score;
+      const result = count
+        ? x.score + " / " + count + " · " + Math.round(ratio(x) * 100) + "%"
+        : "No answers";
+      const buttons = expanded
+        ? x.answers
+            .map(([i, ok, v, room], k) => {
+              if (j.missed && ok) return "";
+              const stage =
+                x.d === 5
+                  ? "Final"
+                  : room === 5
+                    ? "Elite"
+                    : room === 10
+                      ? "Boss"
+                      : "Room " + room;
+              return (
+                '<button class="reviewRow" onclick="pastAnswer(' +
+                x.number +
+                "," +
+                k +
+                ')"><b class="' +
+                (ok ? "good" : "bad") +
+                '">' +
+                (ok ? "✓" : "×") +
+                " " +
+                (k + 1) +
+                "</b><div><small>" +
+                stage +
+                " · " +
+                bank[i].o +
+                "</small><br>" +
+                safe(bank[i].q) +
+                "</div><span>Review ›</span></button>"
+              );
+            })
+            .join("")
+        : "";
+      return (
+        '<article style="--c:' +
+        colors[x.d] +
+        '"><button id="entry' +
+        x.number +
+        '" class="runEntry" aria-expanded="' +
+        expanded +
+        '" onclick="openRun(' +
+        x.number +
+        ')"><div><div class="tag">Run #' +
+        x.number +
+        " · " +
+        when +
+        "</div>" +
+        names[x.d] +
+        "<br><small>" +
+        x.status +
+        (x.status === "Left early" || x.status === "Out of hearts"
+          ? " · Room " + x.room
+          : "") +
+        "</small></div><div>" +
+        result +
+        " <span>" +
+        (expanded ? "−" : "+") +
+        "</span></div></button>" +
+        (expanded && count
+          ? '<div class="runBody"><aside><small>' +
+            missed +
+            " missed</small>" +
+            (missed
+              ? btn(
+                  j.missed ? "Show all answers" : "Misses only",
+                  "journal.missed=!journal.missed;drawRuns()",
+                  "link",
+                )
+              : "") +
+            "</aside>" +
+            buttons +
+            "</div>"
+          : "") +
+        "</article>"
+      );
+    })
+    .join("");
+  document.getElementById("runList").innerHTML =
+    (rows ||
+      "<p>" +
+        (s.runs.length
+          ? "No runs in this dungeon yet."
+          : "Your next run will appear here. Previous question stats are still above.") +
+        "</p>") +
+    (pages > 1
+      ? "<aside>" +
+        (j.page
+          ? btn("Previous", "filterRuns(\'page\'," + (j.page - 1) + ")", "link")
+          : "<span></span>") +
+        "<small>Page " +
+        (j.page + 1) +
+        " / " +
+        pages +
+        "</small>" +
+        (j.page < pages - 1
+          ? btn("Next", "filterRuns(\'page\'," + (j.page + 1) + ")", "link")
+          : "<span></span>") +
+        "</aside>"
+      : "");
+}
+function pastAnswer(number, k) {
+  const [i, ok, value] = s.runs.find((x) => x.number === number).answers[k];
+  showReview(i, true, null, { ok, value, number });
+}
+
 function stats() {
   const pct = (a, b) => (b ? Math.round((100 * a) / b) + "%" : "No attempts");
   let list = Object.entries(s.history);
@@ -696,13 +1025,13 @@ function stats() {
       s.xp +
       " XP · " +
       list.length +
-      " unique questions seen · " +
+      " unique questions answered · " +
       due.length +
       " due for review</p>" +
       (due.length
         ? btn("Practice a due question", "review(" + due[0][0] + ")", "primary")
         : "") +
-      '<div class="grid">' +
+      '<p>Coverage counts each question once, right or wrong. The final pool includes the boss questions from all five dungeons.</p><div class="grid">' +
       names
         .slice(0, 5)
         .map((n, d) => {
@@ -727,7 +1056,9 @@ function stats() {
             bar(s.best[d]) +
             "<small>Best run · " +
             s.best[d] +
-            "%</small></div>"
+            "%</small>" +
+            coverage(d) +
+            "</div>"
           );
         })
         .join("") +
@@ -739,22 +1070,12 @@ function stats() {
             .join(" · ")
         : "No attempts") +
       "</p>" +
+      coverage(5) +
       (s.finals.includes(100) ? "✦ Zero packet loss" : "") +
-      "</div></div><h2>Missed questions</h2><p>Review dates move out as you get answers right. Delayed recall counts answers after the scheduled date.</p>" +
-      list
-        .filter(([i, h]) => !h.last)
-        .map(
-          ([i]) =>
-            "<div>" +
-            btn(
-              safe(bank[i].q) + "<span>Review ›</span>",
-              "showReview(" + i + ",true)",
-              "reviewRow",
-            ) +
-            "</div>",
-        )
-        .join(""),
+      "</div></div>" +
+      runHistory(),
   );
+  drawRuns();
 }
 function review(i) {
   run = { d: domain(i), hp: 3, answers: [], score: 0, review: true };
@@ -814,5 +1135,7 @@ const topics = {
 };
 if (s.active) {
   run = s.active;
+  run.number ??= (s.runs.at(-1)?.number ?? 0) + 1;
+  run.started ??= run.end - 1500000;
   ask(run.list[run.answers.length]);
 } else home();
