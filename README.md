@@ -44,3 +44,9 @@ To report a question, open an issue with the objective number, prompt and a sour
 Independent study project. CompTIA and Network+ are trademarks of CompTIA, Inc. No affiliation or endorsement. The MIT license covers the original code, art and study material here. Linked resources belong to their respective owners.
 
 Run `node check.mjs` to check prompt uniqueness, source IDs, answer choices and pool sizes.
+
+## Sound
+
+Use the speaker in the top bar to set music and effects separately or mute everything. Your browser saves those settings. Audio starts after your first click, tap or keypress and pauses while the tab is hidden. During The Last Hop, every answer sounds the same until you finish.
+
+The 80 BPM instrumental plays locally through Web Audio. The click, tick, switch, open and close samples in `clips.js` come from [Kenney’s Interface Sounds 1.0](https://opengameart.org/content/interface-sounds) under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). They’re trimmed and converted to mono WAV.

@@ -213,6 +213,7 @@ function showReview(i, practice = false, selected = null, saved = null) {
           "this.closest(&quot;dialog&quot;).close()",
           "primary",
         ));
+  window.gameSound?.("open");
   dialog.showModal();
   dialog.scrollTop = 0;
 }
@@ -244,6 +245,7 @@ function view(html, d = 0, boss = false) {
     " XP</span>";
   if (blocked)
     nav.querySelectorAll("button").forEach((b) => (b.disabled = true));
+  window.mountSound?.();
   document.querySelector("footer").hidden = blocked;
   document.querySelector("footer").style.display = blocked ? "none" : "";
   main.innerHTML =
@@ -569,6 +571,8 @@ function ask(i) {
   let q = bank[i],
     r = run,
     boss = r.final || r.room === 10;
+  if (encounter(r) && !r.hits && r.answers.at(-1)?.room !== r.room)
+    window.gameSound?.("encounter");
   if (boss && !s.seen[r.d]) {
     s.seen[r.d] = true;
     save();
@@ -671,6 +675,9 @@ function submitAnswer(value) {
   else if (!ok) r.hp--;
   let message = "";
   const foe = encounter(r);
+  window.gameSound?.(
+    ok ? (foe && r.hits + 1 === foe.max ? "reward" : "correct") : "wrong",
+  );
   if (foe) {
     if (ok) r.hits++;
     if (r.hits === foe.max && r.room === 5) {
@@ -757,6 +764,7 @@ function finish() {
     p = total ? Math.round((r.score * 100) / total) : 0,
     clearedBoss = r.room === 10 && r.hits === 3,
     won = p >= 80 && (r.final || clearedBoss);
+  window.gameSound?.(won ? "win" : "loss");
   if (r.final) {
     s.finals.push(p);
     s.retry = !won;
